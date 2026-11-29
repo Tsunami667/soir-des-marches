@@ -1,0 +1,690 @@
+<title>Le Soir des Marchés</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --muted: #5a6876;
+  --line: #d5dce3;
+  --accent: #0d5c63;
+  --accent-soft: #dcecee;
+  --up: #12784a;
+  --down: #b3261e;
+  --warn-bg: #fff4e0;
+  --warn-ink: #7a4a00;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #161f27; --ink: #e4eaef; --muted: #93a1ad; --line: #2a3742;
+    --accent: #5fb7bd; --accent-soft: #1b3236; --up: #4cc38a; --down: #ff7b72;
+    --warn-bg: #2e2412; --warn-ink: #f2c46d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #161f27; --ink: #e4eaef; --muted: #93a1ad; --line: #2a3742;
+  --accent: #5fb7bd; --accent-soft: #1b3236; --up: #4cc38a; --down: #ff7b72;
+  --warn-bg: #2e2412; --warn-ink: #f2c46d; color-scheme: dark;
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.45rem; font-weight: 700; }
+h3 { font-size: 1.18rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+header { display: grid; gap: 10px; border-bottom: 3px solid var(--ink); padding-bottom: 18px; }
+.mast-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-data); font-size: 0.8rem; color: var(--muted); }
+.lede { font-size: 1.05rem; color: var(--muted); max-width: 62ch; }
+.alert { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px; }
+.alert strong { font-family: var(--font-display); }
+section { display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 4px; }
+.essentiel { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+.essentiel li::marker { color: var(--accent); font-weight: 700; }
+.board { display: grid; gap: 22px; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+caption { text-align: left; padding-bottom: 6px; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+thead th { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+td.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+th.ytd, td.ytd { padding-left: 4px; }
+.ytd-box { display: inline-block; font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 0.76rem; padding: 1px 6px; border-radius: 6px; border: 1px solid currentColor; }
+.note { font-size: 0.82rem; color: var(--muted); }
+.dossier { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; }
+.dossier .kicker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.chip.hot { background: var(--warn-bg); color: var(--warn-ink); }
+.block { display: grid; gap: 4px; }
+.impact { border-left: 3px solid var(--accent); padding-left: 14px; display: grid; gap: 6px; }
+.impact ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.breves { display: grid; gap: 22px; }
+.breves ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.sectors > div { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.sectors ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.fiches { display: grid; gap: 18px; }
+.fiche { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 16px; }
+.fiche-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
+.fiche-price { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.today { display: grid; gap: 4px; border-left: 3px solid var(--accent); padding-left: 14px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 16px; margin: 0; }
+.metrics > div { min-width: 0; display: grid; gap: 2px; }
+.metrics dt { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.metrics dd { margin: 0; font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.range { display: grid; gap: 10px; }
+.range-bar { position: relative; height: 72px; margin-inline: 14px; }
+.range-track { position: absolute; left: 0; right: 0; top: 22px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--down), var(--line) 50%, var(--up)); opacity: 0.85; }
+.range-mark { position: absolute; top: 15px; width: 5px; height: 22px; margin-left: -2.5px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+.range-ma { position: absolute; top: 20px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); }
+.range-ma-label { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--font-data); font-size: 0.68rem; color: var(--ink); white-space: nowrap; }
+.range-tick { position: absolute; top: 33px; width: 2px; height: 8px; margin-left: -1px; }
+.range-tag { position: absolute; top: 42px; transform: translateX(-50%); font-family: var(--font-data); font-size: 0.68rem; font-weight: 500; white-space: nowrap; }
+.range-tag.row2 { top: 56px; }
+.range-tick.sup { background: var(--up); }
+.range-tick.res { background: var(--down); }
+.range-tag.sup { color: var(--up); }
+.range-tag.res { color: var(--down); }
+.range-ends { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-data); font-size: 0.78rem; color: var(--muted); }
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.ladder li { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 12px; padding: 4px 8px; border-bottom: 1px dashed var(--line); }
+.ladder li > span:first-child { font-family: var(--font-display); font-weight: 700; font-size: 0.74rem; letter-spacing: 0.04em; align-self: center; }
+.ladder li > span:last-child { text-align: right; color: var(--muted); }
+.ladder .res > span:first-child { color: var(--down); }
+.ladder .sup > span:first-child { color: var(--up); }
+.ladder .ma > span:first-child { color: var(--muted); }
+.ladder .now { background: var(--accent-soft); border-radius: 6px; border-bottom-color: transparent; font-weight: 500; }
+.ladder .now > span:first-child { color: var(--accent); }
+.scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.scenario { min-width: 0; border-radius: 10px; padding: 12px 14px; background: var(--bg); display: grid; gap: 4px; }
+.scenario .target { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 1rem; }
+.agenda { display: grid; gap: 0; }
+.agenda + .label { margin-top: 10px; }
+.ag-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ag-row > div { min-width: 0; }
+.ag-date { font-family: var(--font-data); font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+.countdown { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted); }
+@media (max-width: 520px) { .ag-row { grid-template-columns: 1fr; } }
+footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+html { scroll-padding-top: 64px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 10px; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { color: var(--accent); }
+.fiche-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.fiche-nav a { font-family: var(--font-data); font-size: 0.78rem; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; }
+.fiche-nav a:hover, .fiche-nav a:focus-visible { border-color: var(--accent); color: var(--accent); }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="label">Spécial watchlist</span>
+  <h1>Le Soir des Marchés</h1>
+  <div class="mast-meta">
+    <span>Dimanche 29 novembre 2026</span>
+    <span>Actions, taux et matières premières à la clôture de vendredi · cryptos et euro relevés dimanche vers 22 h 30</span>
+    <span>Lecture ≈ 14 min</span>
+  </div>
+  <p class="lede">L’Espagne bascule à droite : le Parti populaire et Vox dépassent ensemble la majorité absolue selon les résultats partiels. L’OPEP+ se sépare sans objectifs 2027 et Téhéran revendique deux pétroliers touchés par des mines à Ormuz, avant une semaine chargée : Jensen Huang au Congrès, emploi américain vendredi.</p>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <a href="#essentiel">L’essentiel</a>
+  <a href="#chiffres">Chiffres</a>
+  <a href="#dossiers">Dossiers</a>
+  <a href="#breves">Brèves</a>
+  <a href="#secteurs">Secteurs</a>
+  <a href="#watchlist">Watchlist</a>
+  <a href="#agenda">Agenda</a>
+</nav>
+
+<section id="essentiel">
+  <div class="sec-head"><span class="label">En bref</span><h2>L’essentiel en cinq points</h2></div>
+  <ol class="essentiel">
+    <li><strong>Espagne : majorité de droite en vue.</strong> Avec ≈ 60 % des bulletins dépouillés, le PP d’Alberto Núñez Feijóo obtient ≈ 134 sièges, le PSOE de Pedro Sánchez 117 et Vox ≈ 50 ; avec l’UPN, le bloc de droite atteint ≈ 186 sièges sur 350 (majorité : 176). Participation record ≈ 79 %. Vox entrerait au gouvernement national, une première depuis 1975.</li>
+    <li><strong>OPEP+ : ni objectifs 2027, ni changement de quotas.</strong> Le sous-groupe des sept pays (Arabie saoudite, Russie, Irak…) a terminé sa visioconférence sans publier sa production pour 2027 et reporte la révision des capacités, en citant les attaques contre les infrastructures énergétiques et la perturbation des routes maritimes.</li>
+    <li><strong>Ormuz : deux pétroliers touchés par des mines, selon les Gardiens de la révolution.</strong> L’un, un supertanker de plus de 2 millions de barils, au nord du port omanais de Khasab. Aucune confirmation indépendante. Téhéran maintient le détroit fermé ; Washington annonce de nouvelles sanctions et maintient son blocus.</li>
+    <li><strong>Crypto : huitième semaine de baisse en vue pour le bitcoin.</strong> ≈ 59 570 $ dimanche soir, sous le seuil de 61 170 $ qui éviterait une nouvelle semaine rouge. Le jeton WLFI, lié à la famille Trump, a perdu plus de 50 % samedi et le stablecoin USD1 a touché 0,94 $.</li>
+    <li><strong>Fondamentaux rafraîchis.</strong> Consensus au 29 novembre : BNP Paribas et Société Générale à ≈ 7,7 et 7,6 fois leurs bénéfices 2026, TotalEnergies à 6,6, LVMH à 17,4 (objectifs encore abaissés), ASML à 27,5 avec un objectif moyen ≈ 73 % au-dessus du cours. Lundi : dernier jour avec droit à l’acompte LVMH de 5,50 €.</li>
+  </ol>
+</section>
+
+<section id="chiffres">
+  <div class="sec-head">
+    <span class="label">Tableau de bord</span>
+    <h2>Les chiffres de la clôture de vendredi</h2>
+    <p class="note">Clôtures du vendredi 27 novembre (Yahoo Finance) ; cryptos et EUR/USD relevés dimanche soir. « 5 séances » compare à la cinquième séance précédente : aux États-Unis, Thanksgiving décale la fenêtre au 19 novembre (du 20 au 27 novembre, le S&amp;P 500 gagne 5,6 %). « ≈ » signale un chiffre non confirmé, « n.d. » un chiffre indisponible.</p>
+  </div>
+  <div class="board">
+    <div class="tbl-wrap"><table>
+      <caption class="label">Indices actions</caption>
+      <thead><tr><th>Indice</th><th>Clôture</th><th>Vendredi</th><th>5 séances</th><th class="ytd" title="Performance depuis le 1er janvier">YTD</th></tr></thead>
+      <tbody>
+<tr><td>CAC 40</td><td class="num">8 156</td><td class="num up">+0,58 %</td><td class="num up">+2,88 %</td><td class="ytd"><span class="ytd-box up">+0,1 %</span></td></tr>
+<tr><td>SBF 120</td><td class="num">≈ 6 167</td><td class="num up">≈ +0,6 %</td><td class="num flat">n.d.</td><td class="ytd"><span class="ytd-box flat">n.d.</span></td></tr>
+<tr><td>DAX</td><td class="num">25 441</td><td class="num up">+0,90 %</td><td class="num up">+2,57 %</td><td class="ytd"><span class="ytd-box up">+3,9 %</span></td></tr>
+<tr><td>Euro Stoxx 50</td><td class="num">6 089</td><td class="num up">+1,24 %</td><td class="num up">+2,48 %</td><td class="ytd"><span class="ytd-box up">+5,1 %</span></td></tr>
+<tr><td>S&amp;P 500</td><td class="num">7 297</td><td class="num up">+1,60 %</td><td class="num up">+1,70 %</td><td class="ytd"><span class="ytd-box up">+6,6 %</span></td></tr>
+<tr><td>Nasdaq Composite</td><td class="num">24 130</td><td class="num up">+2,31 %</td><td class="num up">+1,05 %</td><td class="ytd"><span class="ytd-box up">+3,8 %</span></td></tr>
+<tr><td>Nasdaq 100</td><td class="num">26 726</td><td class="num up">+2,61 %</td><td class="num up">+0,79 %</td><td class="ytd"><span class="ytd-box up">+5,9 %</span></td></tr>
+<tr><td>Dow Jones</td><td class="num">50 775</td><td class="num up">+1,18 %</td><td class="num up">+3,42 %</td><td class="ytd"><span class="ytd-box up">+5,6 %</span></td></tr>
+<tr><td>VIX</td><td class="num">23,81</td><td class="num down">−11,16 %</td><td class="num down">−33,66 %</td><td class="ytd"></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">SBF 120 : 6 167,33 points vendredi selon l’Agefi-Dow Jones, indice non fourni par Yahoo Finance.</p>
+    <div class="tbl-wrap"><table>
+      <caption class="label">Taux souverains 10 ans</caption>
+      <thead><tr><th>Emprunt</th><th>Rendement</th><th>Vendredi</th><th>Sur une semaine</th></tr></thead>
+      <tbody>
+        <tr><td>US Treasury</td><td class="num">4,94 %</td><td class="num down">≈ +9 pb</td><td class="num up">≈ −12 pb (5 séances)</td></tr>
+        <tr><td>OAT France</td><td class="num">≈ 4,70 %</td><td class="num flat">n.d.</td><td class="num up">≈ −17 pb (4,87 % le 20/11)</td></tr>
+        <tr><td>Bund Allemagne</td><td class="num">≈ 3,27 %</td><td class="num flat">n.d.</td><td class="num up">≈ −5 pb (3,32 % le 20/11)</td></tr>
+        <tr><td>Écart OAT-Bund</td><td class="num">≈ 143 pb</td><td class="num flat">n.d.</td><td class="num up">≈ −12 pb (155 pb le 20/11)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">OAT et Bund : relevés en séance vendredi (Reuters), avant la décision de S&amp;P publiée après la clôture ; références du 20 novembre : Banque de France et Bundesbank via DB France Invest. Une hausse de rendement est notée en rouge.</p>
+    <div class="tbl-wrap"><table>
+      <caption class="label">Matières premières et devises</caption>
+      <thead><tr><th>Actif</th><th>Niveau</th><th>Jour</th><th>5 séances</th></tr></thead>
+      <tbody>
+<tr><td>Brent (février)</td><td class="num">90,84 $</td><td class="num down">−3,98 %</td><td class="num down">−1,24 %</td></tr>
+<tr><td>WTI</td><td class="num">83,08 $</td><td class="num down">−0,72 %</td><td class="num down">−0,16 %</td></tr>
+<tr><td>Or</td><td class="num">3 668 $</td><td class="num up">+3,75 %</td><td class="num down">−0,46 %</td></tr>
+<tr><td>Gaz TTF</td><td class="num">83,00 €</td><td class="num down">−4,92 %</td><td class="num down">−1,72 %</td></tr>
+<tr><td>EUR/USD (dimanche)</td><td class="num">1,0941</td><td class="num down">−0,28 %</td><td class="num down">−0,28 %</td></tr>
+<tr><td>Dollar index</td><td class="num">104,01</td><td class="num up">+0,33 %</td><td class="num up">+0,11 %</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Brent : Yahoo Finance est passé au contrat de février, ≈ 4 $ sous celui de janvier ; la baisse de 3,98 % est en grande partie un effet de changement d’échéance (le contrat de janvier a reculé de 1,13 $ vendredi, à 95,44 $, selon Reuters ; il expire lundi). Or et WTI : la variation « jour » compare à mercredi, Thanksgiving ayant écourté jeudi.</p>
+    <div class="tbl-wrap"><table>
+      <caption class="label">Cryptos (dimanche soir)</caption>
+      <thead><tr><th>Actif</th><th>Prix</th><th>24 h</th><th>5 jours</th><th class="ytd" title="Performance depuis le 1er janvier">YTD</th></tr></thead>
+      <tbody>
+<tr><td>Bitcoin (BTC)</td><td class="num">59 572</td><td class="num up">+0,42 %</td><td class="num down">−0,29 %</td><td class="ytd"><span class="ytd-box down">−31,9 %</span></td></tr>
+<tr><td>Ether (ETH)</td><td class="num">1 646</td><td class="num down">−0,01 %</td><td class="num down">−1,90 %</td><td class="ytd"><span class="ytd-box down">−44,5 %</span></td></tr>
+<tr><td>Solana (SOL)</td><td class="num">70,92</td><td class="num up">+0,66 %</td><td class="num up">+1,84 %</td><td class="ytd"><span class="ytd-box down">−43,0 %</span></td></tr>
+<tr><td>Tron (TRX)</td><td class="num">0,2986</td><td class="num down">−0,30 %</td><td class="num down">−3,01 %</td><td class="ytd"><span class="ytd-box up">+5,0 %</span></td></tr>
+<tr><td>Litecoin (LTC)</td><td class="num">43,51</td><td class="num down">−0,54 %</td><td class="num up">+6,58 %</td><td class="ytd"><span class="ytd-box down">−43,3 %</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="dossiers">
+  <div class="sec-head"><span class="label">Dossiers</span><h2>Les news qui comptent</h2></div>
+
+<article class="dossier"><div class="kicker"><span class="chip hot">Espagne</span><span class="chip">Élections</span><span class="chip">Banques</span></div>
+<h3>Espagne : le PP et Vox en route vers la majorité absolue, l’extrême droite aux portes du gouvernement</h3>
+<div class="block"><span class="label">Les faits</span><p>Aux élections législatives anticipées de dimanche, le Parti populaire d’Alberto Núñez Feijóo arrive en tête avec 31,8 % des voix et ≈ 134 sièges, selon les résultats portant sur ≈ 60 % des bulletins. Le PSOE de Pedro Sánchez résiste mieux que prévu (29,5 %, 117 sièges) ; Vox progresse à ≈ 50 sièges (33 en 2023, 15,6 % des voix) ; la coalition de gauche radicale Frente Amplio tombe à ≈ 10 sièges (31 pour Sumar en 2023). Avec les 2 sièges de l’UPN, le bloc de droite totalise ≈ 186 sièges sur 350, au-dessus de la majorité de 176 ; à 77 % de dépouillement, d’autres décomptes confirment ce total. La participation atteint ≈ 79 %, un record depuis plus de 40 ans (70,4 % en 2023). Les chiffres définitifs peuvent encore bouger dans les provinces urbaines ; le vote de l’étranger sera vérifié du 4 au 7 décembre et les Cortes se réunissent le 23 décembre.</p></div>
+<div class="block"><span class="label">Le contexte</span><p>En 2023, Alberto Núñez Feijóo avait échoué à se faire investir (172 voix) faute d’alliés. Cette fois, la majorité passe par Vox, qui entrerait au gouvernement national, une première pour l’extrême droite depuis la fin du franquisme en 1975. Les partis régionalistes qui soutenaient Pedro Sánchez, le PNV basque et Junts en Catalogne, reculent nettement. Les marchés avaient anticipé une victoire de la droite : avant le scrutin, IG relevait l’attente d’une fin de l’impôt exceptionnel sur les banques en cas de majorité PP-Vox.</p></div>
+<div class="impact"><span class="label">Impact probable</span><ul><li>Une majorité claire réduit le risque d’un blocage prolongé : plutôt favorable à l’Ibex et aux banques espagnoles (Santander, BBVA, CaixaBank) lundi, avec un effet d’entraînement possible sur le secteur bancaire européen, dont BNP Paribas et Société Générale.</li><li>L’écart de taux espagnol pourrait se resserrer si le PP confirme une trajectoire budgétaire prudente ; l’entrée de Vox au gouvernement peut en revanche compliquer les relations avec Bruxelles (migrations, fonds européens).</li><li>Si le dépouillement final ramenait le bloc sous 176 sièges, le risque d’une investiture difficile reviendrait sur la table.</li></ul></div>
+<p class="src">Sources : <a href="https://3news.com/news/world/spain-election-results">3News (AP)</a> · <a href="https://euobserver.com/252360/feijoos-pp-victory-comes-at-the-high-price-of-normalising-spains-far-right/">EUobserver</a> · <a href="https://www.poliwave.com/es/live/general-election-2026">Poliwave</a> · <a href="https://clashreport.com/world/articles/pp-vox-win-majority-spain-6f4g0n69448">Clash Report</a> · <a href="https://www.ig.com/uk/news-and-trade-ideas/how-to-trade-the-spanish-election--from-banks-to-bonds-261126">IG</a></p></article>
+
+<article class="dossier"><div class="kicker"><span class="chip hot">Pétrole</span><span class="chip">OPEP+</span><span class="chip">Golfe</span></div>
+<h3>L’OPEP+ ne tranche pas sur 2027 ; à Ormuz, l’Iran revendique deux pétroliers touchés par des mines</h3>
+<div class="block"><span class="label">Les faits</span><p>Les sept membres de l’OPEP+ qui pilotent les quotas (Arabie saoudite, Russie, Irak, Koweït, Kazakhstan, Algérie, Oman) ont achevé dimanche leur réunion en visioconférence sans annoncer leurs objectifs de production pour 2027 ni modifier ceux des prochains mois, inchangés depuis septembre. Leur communiqué cite « les attaques contre les infrastructures énergétiques » et la « perturbation des routes maritimes internationales » comme des risques pour l’offre. La révision des capacités de production, qui doit fixer les quotas futurs, est reportée ; vendredi, le ministre irakien du Pétrole disait encore négocier un relèvement de son plafond. Le même jour, la marine des Gardiens de la révolution a affirmé que deux pétroliers « contrevenants » avaient heurté des mines : un supertanker transportant plus de 2 millions de barils au nord du port omanais de Khasab, l’autre à la sortie est du détroit. Aucune source indépendante ne confirme. Le chef de l’armée iranienne répète que le détroit restera fermé tant que les conditions de Téhéran ne sont pas remplies ; les États-Unis maintiennent leur blocus des ports iraniens et le Trésor annonce de nouvelles sanctions.</p></div>
+<div class="block"><span class="label">Le contexte</span><p>La guerre entre les États-Unis et l’Iran entre dans son dixième mois ; depuis les frappes du 28 février, le Brent a oscillé entre 72 et 114 $. L’accord de production du groupe expire fin décembre, les Émirats ont quitté l’organisation et les divergences sur les quotas s’élargissent. Dans le Golfe, la coalition saoudienne dit avoir intercepté un missile balistique houthi visant Riyad et frappé 19 cibles au Yémen ; les Houthis revendiquent des tirs sur le port de Djeddah. Le Pakistan a annoncé publiquement le déploiement de troupes en Arabie saoudite, au titre de son pacte de défense signé en août avec Riyad et Ankara. Malgré tout, le Brent a perdu ≈ 19 % en novembre, les analystes (Rystad) anticipant un excédent mondial de ≈ 5 Mb/j en 2027.</p></div>
+<div class="impact"><span class="label">Impact probable</span><ul><li>L’absence de décision prolonge de fait le statu quo : pas de choc baissier lundi sur le Brent, mais l’incertitude sur 2027 reste entière, une nouvelle réunion devant intervenir avant la fin de l’accord.</li><li>Si un incident sur un supertanker était confirmé (armateur, autorités omanaises), la prime de risque et les coûts d’assurance maritime remonteraient : soutien pour TotalEnergies, pression sur les compagnies aériennes et la chimie européenne.</li><li>Les coûts de fret et d’assurance, « sans précédent » selon l’AP, entretiennent l’inflation importée, un argument de plus pour les hausses de taux de la Fed (9 décembre) et de la BCE (17 décembre).</li></ul></div>
+<p class="src">Sources : <a href="https://abcnews.com/Business/wireStory/major-opec-members-end-meeting-disclosing-2027-production-138518175">AP via ABC News</a> · <a href="https://www.washingtonpost.com/world/2026/11/29/opec-set-oil-production-targets-2027-amid-internal-divisions/">Washington Post</a> · <a href="https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-two-tankers-hit-naval-mines-strait-hormuz">Middle East Eye</a> · <a href="https://gulfnews.com/world/mena/middle-east-tensions-iran-warns-over-hormuz-saudi-arabia-houthi-trade-strikes-israel-eyes-coalition-talks-1.500764697">Gulf News</a> · <a href="https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/">CBS News</a> · <a href="https://admiralmarkets.com/analytics/traders-blog/opec-meeting-november-29-2026-preview">Admiral Markets</a></p></article>
+
+<article class="dossier"><div class="kicker"><span class="chip hot">Wall Street</span><span class="chip">IA</span><span class="chip">Fed</span></div>
+<h3>Après le rebond, la semaine de vérité : Jensen Huang au Congrès, puces Blackwell en Chine et emploi avant la Fed</h3>
+<div class="block"><span class="label">Les faits</span><p>Jensen Huang, revenu à la tête de Nvidia après onze jours d’absence, sera entendu à huis clos mardi par trois commissions de la Chambre, puis en public jeudi à 16 h (heure de Paris) par la commission bancaire du Sénat, sur les contrôles à l’exportation ; le directeur juridique du groupe rencontre les élus mercredi. Dimanche, le futur président de la commission du Renseignement de la Chambre a demandé que l’enquête se concentre sur Alice Huang, ancienne dirigeante de Megaspeed, après les révélations de Bloomberg sur des systèmes Blackwell installés dans un centre de données de Shanghai qui lui est lié ; l’une des sociétés chinoises les aurait mis en garantie d’un prêt de 96 millions de yuans. Le conseiller économique de la Maison Blanche, Kevin Hassett, a jugé que des garde-fous plus stricts seraient nécessaires si les puces les plus récentes avaient atteint la Chine, sans le confirmer. Megaspeed, inscrite sur la liste noire du département du Commerce le 23 novembre, dément. Des propositions au Congrès pourraient interdire les ventes de Blackwell vers la Chine pendant 18 mois. Vendredi, l’emploi américain de novembre est attendu entre 80 000 et 100 000 créations (165 000 en octobre), chômage stable à 4,1 %.</p></div>
+<div class="block"><span class="label">Le contexte</span><p>Le S&amp;P 500 a gagné 5,6 % la semaine dernière, sa meilleure semaine depuis avril 2025, mais reste ≈ 7 % sous son record du 6 octobre et sous sa MM200. Une hausse de 25 pb de la Fed le 9 décembre est quasi certaine (≈ 93 % sur Kalshi) et une deuxième en janvier était intégrée à ≈ 63 % mercredi ; l’inflation de novembre ne sera publiée que le 10, après la décision. S&amp;P Global menace d’abaisser d’un cran la note AA de Nvidia dans les 90 jours (gouvernance, dépendance à une personne clé). Le crédit lié à l’IA reste tendu : les obligations de CoreWeave évoluent vers 75 % du pair.</p></div>
+<div class="impact"><span class="label">Impact probable</span><ul><li>Les auditions concentrent le risque sur Nvidia, premier poids du Nasdaq 100 et du S&amp;P 500, et par ricochet sur ASML et les équipementiers de semi-conducteurs.</li><li>Paradoxe habituel : un emploi trop solide vendredi serait lu comme négatif pour les actions, car il renforcerait le scénario d’une deuxième hausse de la Fed en janvier.</li><li>Les résultats de Marvell (mardi), Salesforce et Snowflake (mercredi) testeront la monétisation de l’IA après la rechute des logiciels.</li></ul></div>
+<p class="src">Sources : <a href="https://www.financialmarkets.com/article/the-fed-went-quiet-jensen-huang-goes-to-washington">FinancialMarkets.com</a> · <a href="https://www.japantimes.co.jp/business/2026/11/29/tech/nvidia-blackwell-tech-china-alice-huang/">Japan Times (Bloomberg)</a> · <a href="https://cnn.com/2026/11/29/politics/nvidia-scandal-house-investigation-alice-huang">CNN</a> · <a href="https://www.yahoo.com/news/politics/articles/hassett-us-may-tighter-nvidia-184019772.html">Yahoo News</a> · <a href="https://decrypt.co/384153/nvidias-blackwell-chips-turn-up-in-china-as-trump-floats-government-stake">Decrypt</a> · <a href="https://thestandard.com.hk/finance/article/349946/Week-Ahead-US-labor-data-Jensen-Huang-to-face-Congress-HK-retail-sales">The Standard</a> · <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262326656-week-ahead-jensen-huang-congress-nvidia-gtc-aws-us-nonfarm-tradingkey">TradingKey</a></p></article>
+
+<article class="dossier"><div class="kicker"><span class="chip hot">Crypto</span><span class="chip">Stablecoins</span><span class="chip">ETF</span></div>
+<h3>Le krach du jeton WLFI et le décrochage d’USD1 ajoutent à la défiance ; le bitcoin vise une huitième semaine de baisse</h3>
+<div class="block"><span class="label">Les faits</span><p>Le jeton WLFI de World Liberty Financial, projet cofondé par les fils de Donald Trump, a perdu ≈ 52 % en 24 heures samedi, à un plus bas historique de 0,0158 $ (−95 % depuis son sommet de 0,33 $), après une chute de ≈ 40 % en quinze minutes sur Binance. La veille, la trésorerie du projet avait vendu ≈ 20 M$ d’ether pour renforcer un prêt contracté en avril sur Dolomite, une plateforme cofondée par son directeur technique, en déposant ses propres jetons en garantie (≈ 5 milliards de WLFI pour 21,5 M$ de dette restante). Son stablecoin USD1 est tombé à 0,94 $ sur Binance samedi vers 8 h (heure de Paris), avant de revenir vers 0,997 $ grâce à des arbitragistes dont Jump Crypto ; plus de 110 M$ d’USD1 ont été remboursés sur Ethereum en 24 heures. World Liberty assure qu’aucun WLFI n’a été vendu et que les réserves d’USD1 (liquidités et bons du Trésor) ne sont pas en jeu ; Justin Sun, en procès contre le projet, l’accuse sans preuve de prêts circulaires entre initiés. Le bitcoin cote ≈ 59 570 $ dimanche soir ; une clôture hebdomadaire (1 h du matin, heure de Paris) sous 61 170 $ ferait une huitième semaine de baisse consécutive.</p></div>
+<div class="block"><span class="label">Le contexte</span><p>Les ETF bitcoin américains ont perdu 1,64 Md$ sur la semaine et 5,78 Md$ en novembre, un record ; les ETF ether, 592,7 M$ en neuf séances. L’indice de peur et d’avidité reste à 11 (« peur extrême ») depuis le 20 novembre et l’offre totale de stablecoins a reculé de 6,6 % en 90 jours. Le bitcoin a touché 55 130 $ le 21 novembre, ≈ 56 % sous son record d’octobre 2025 ; son prix réalisé, ≈ 53 200 $, n’a pas été enfoncé en clôture dans ce cycle. Lundi soir, Strategy sort des indices MSCI, ce qui contraint les fonds indiciels à vendre ses actions.</p></div>
+<div class="impact"><span class="label">Impact probable</span><ul><li>Le décrochage, même bref, d’un stablecoin adossé à des bons du Trésor rappelle le risque de liquidité du secteur et peut nourrir les débats réglementaires aux États-Unis (GENIUS Act, application le 18 janvier).</li><li>Supports bitcoin suivis : 59 109 $ et 57 912 $ (script), 58 525 $ en clôture quotidienne (Galaxy), puis 55 150 $ ; résistances 60 074 et 62 422 $.</li><li>Les ventes indicielles sur Strategy lundi peuvent peser sur le sentiment, sans vente de bitcoins à ce stade.</li></ul></div>
+<p class="src">Sources : <a href="https://www.theblock.co/news/defi/2026-11-28-wlfi-plunges-to-record-low-as-trump-backed-project-props-up-loan-on-protocol-co-founded-by-its-cto-447602">The Block</a> · <a href="https://cryptobriefing.com/world-liberty-financial-usd1-depeg-scrutiny/">Crypto Briefing</a> · <a href="https://cryptoslate.com/donald-trump-backed-wlfi-loses-nearly-half-a-billion-dollars-in-market-value-as-usd1-breaks-peg/">CryptoSlate</a> · <a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-29-november">The Sunday Crypto Desk</a> · <a href="https://cryptoticker.io/en/bitcoin-price-59500-eighth-losing-week-weekly-close/">CryptoTicker</a> · <a href="https://crypto.news/crypto-market-watch-bitcoin-wlfi-rain-bitway/">crypto.news</a></p></article>
+
+<article class="dossier"><div class="kicker"><span class="chip hot">Macro</span><span class="chip">France</span><span class="chip">Chine</span></div>
+<h3>Une semaine de chiffres : PMI chinois, inflation européenne et budget français sous l’œil de S&amp;P</h3>
+<div class="block"><span class="label">Les faits</span><p>Lundi à 2 h 30 (heure de Paris), Pékin publie ses indices PMI officiels de novembre : les 13 économistes interrogés par Reuters attendent 49,4 pour l’industrie, contre 49,3 en octobre, soit un deuxième mois de contraction. Le même jour, l’Allemagne publie son inflation préliminaire à 14 h, avant l’estimation rapide de la zone euro mardi, dernier chiffre majeur avant la BCE du 17 décembre. En France, le gouvernement de Sébastien Lecornu, qui a écrit aux parlementaires pour proposer cinq terrains de compromis et au moins 6 Md€ d’économies supplémentaires, défend toujours un déficit de 5 % du PIB en 2027 ; le Sénat doit voter le budget le 9 décembre. Roland Lescure a qualifié samedi d’« avertissement » la perspective négative attribuée vendredi soir par S&amp;P (note A+ maintenue).</p></div>
+<div class="block"><span class="label">Le contexte</span><p>En Chine, la demande intérieure reste faible et les coûts énergétiques élevés à cause de la guerre au Moyen-Orient, mais les exportations résistent ; les analystes n’attendent pas de plan de relance massif d’ici la fin de l’année, l’objectif de croissance de 4,5 à 5 % paraissant atteignable. La Conférence centrale sur le travail économique de décembre fixera les orientations 2027. En France, les trois grandes agences sont désormais négatives ; l’écart OAT-Bund s’était resserré à ≈ 143 pb vendredi, contre 155 pb le 20 novembre et 175 pb au plus haut de l’année le 22 octobre. L’inflation française est retombée à 2,9 % en novembre, après une récession technique au troisième trimestre.</p></div>
+<div class="impact"><span class="label">Impact probable</span><ul><li>Un PMI chinois plus faible pèserait sur le luxe (LVMH) et les métaux dès l’ouverture européenne ; un chiffre au-dessus de 50 soutiendrait les cycliques.</li><li>La réaction de l’OAT lundi, après S&amp;P, est le premier test pour BNP Paribas et Société Générale ; une décision attendue par la plupart des économistes devrait limiter l’effet, sauf blocage budgétaire.</li><li>Une inflation de la zone euro supérieure aux attentes confirmerait la hausse de 25 pb de la BCE, favorable aux marges des banques mais pénalisante pour l’immobilier coté.</li></ul></div>
+<p class="src">Sources : <a href="https://www.investing.com/news/economic-indicators/chinas-factory-slump-likely-extends-to-november-despite-solid-exports-5053040">Investing.com (Reuters)</a> · <a href="https://www.abcbourse.com/marches/agenda-du-30-novembre-au-4-decembre-l-inflation-europeenne-et-l-emploi-us-en-li_706791">ABC Bourse</a> · <a href="https://www.timefrance.fr/politique/budget-2027-lecornu-enlise-tend-la-main-mais-verrouille-le-deficit-a-5/">Time France</a> · <a href="https://www.franceinfo.fr/economie/crise/crise-de-la-dette/roland-lescure-voit-un-avertissement-dans-la-decision-de-s-p-et-maintient-l-objectif-d-un-deficit-public-a-5-en-2027_8304339.html">franceinfo</a> · <a href="https://www.dbfranceinvest.com/spread-oat-bund/">DB France Invest</a></p></article>
+</section>
+
+<section id="breves">
+  <div class="sec-head"><span class="label">Brèves</span><h2>Le reste de l’actualité</h2></div>
+  <div class="breves">
+<div><h3>Entreprises</h3><ul>
+<li><strong>LVMH</strong> : Jefferies abaisse son objectif de 415 à 380 € (conserver), estimant qu’une fin d’année difficile est déjà intégrée ; Oddo BHF passe de 466 à 454 € mais juge la valorisation attractive. <a href="https://www.optionfinance.fr/info-financiere-en-continu/d/2026-11-27-jefferies-reste-sceptique-sur-lvmh-lobjectif-de-cours-reduit.html">Option Finance</a></li>
+<li><strong>Distribution américaine</strong> : achats en ligne record de 13,1 Md$ pour le Black Friday (+11 % sur un an). <a href="https://gulfnews.com/world/mena/middle-east-tensions-iran-warns-over-hormuz-saudi-arabia-houthi-trade-strikes-israel-eyes-coalition-talks-1.500764697">Gulf News</a></li>
+<li><strong>Agenda résultats</strong> : Inditex et la journée stratégie joaillerie de Kering mercredi, Derichebourg jeudi à Paris. <a href="https://www.boursorama.com/bourse/actualites/agenda-france-international-semaine-du-30-novembre-9aa9776e87a5fcaa12d695ed03660228">Boursorama</a></li>
+<li><strong>Marvell</strong> : l’action a perdu environ la moitié de sa valeur depuis le 28 octobre, ce qui affecte la parité de son accord d’acquisition avec Lumentum ; résultats mardi. <a href="https://www.financialmarkets.com/article/the-fed-went-quiet-jensen-huang-goes-to-washington">FinancialMarkets.com</a></li>
+</ul></div>
+<div><h3>Géopolitique</h3><ul>
+<li><strong>Ukraine-Russie</strong> : Moscou dit avoir abattu plus de 1 000 drones ukrainiens deux nuits de suite ; Volodymyr Zelensky recense plus de 1 960 drones, 1 600 bombes guidées et 8 missiles russes en une semaine, et se dit prêt à geler le front, pas à un accord qui « fait payer l’Ukraine ». <a href="https://www.foxnews.com/world/russia-ukraine-trade-massive-drone-barrages-killing-4-us-peace-talks-continue">Fox News</a> · <a href="https://kyivindependent.com/ukraine-war-latest-ukraine-hits-russias-elite-rubicon-drone-unit-base-in-occupied-zaporizhzhia-oblast">Kyiv Independent</a></li>
+<li><strong>Israël</strong> : Benjamin Netanyahu et Gadi Eisenkot ouvrent des discussions sur un gouvernement d’union, avec une rotation au poste de Premier ministre. <a href="https://gulfnews.com/world/mena/middle-east-tensions-iran-warns-over-hormuz-saudi-arabia-houthi-trade-strikes-israel-eyes-coalition-talks-1.500764697">Gulf News</a></li>
+<li><strong>Iran</strong> : le président Pezeshkian dénonce une « guerre économique » et annonce des mesures d’urgence ; l’agence atomique iranienne refuse l’inspection des sites bombardés. <a href="https://gulfnews.com/world/mena/middle-east-tensions-iran-warns-over-hormuz-saudi-arabia-houthi-trade-strikes-israel-eyes-coalition-talks-1.500764697">Gulf News</a></li>
+<li><strong>Pays-Bas</strong> : La Haye annonce qu’elle résistera à l’application du MATCH Act s’il est adopté ; Rob Jetten doit en parler à Donald Trump au G20 de Miami. <a href="https://en.coinotag.com/asml-us-match-act-china-revenue-dutch-pushback">Coinotag</a></li>
+</ul></div>
+<div><h3>Macro</h3><ul>
+<li><strong>États-Unis</strong> : la Fed est en période de silence jusqu’à sa décision du 9 décembre (20 h, heure de Paris) ; l’inflation de novembre sortira le 10. <a href="https://www.financialmarkets.com/article/the-fed-went-quiet-jensen-huang-goes-to-washington">FinancialMarkets.com</a></li>
+<li><strong>S&amp;P 500</strong> : le PER à 12 mois calculé par FactSet est tombé à 17,1 le 20 novembre, plus bas depuis plus de trois ans, les estimations de bénéfices ayant bondi de 33,6 % depuis janvier. <a href="https://www.marketscreener.com/news/factset-research-lowest-forward-12-month-p-e-ratio-for-the-s-p-500-in-more-than-3-years-ce785fd3de89f221">MarketScreener (FactSet)</a></li>
+<li><strong>Chine</strong> : PMI privé RatingDog attendu à 51,5 mardi, contre 52 en octobre. <a href="https://www.investing.com/news/economic-indicators/chinas-factory-slump-likely-extends-to-november-despite-solid-exports-5053040">Investing.com (Reuters)</a></li>
+</ul></div>
+<div><h3>Crypto</h3><ul>
+<li><strong>Sky</strong> : retraits du jeton stUSDS bloqués, autre incident de liquidité de la semaine après USD1. <a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-29-november">The Sunday Crypto Desk</a></li>
+<li><strong>Galaxy</strong> : une clôture quotidienne sous 58 525 $ ouvrirait, selon ses projections théoriques, ≈ 48 500 $. <a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-29-november">The Sunday Crypto Desk</a></li>
+<li><strong>Dérivés</strong> : volatilité implicite du bitcoin (DVOL) en hausse à 54,5 et taux de financement légèrement négatifs sur Deribit. <a href="https://cryptoticker.io/en/bitcoin-price-59500-eighth-losing-week-weekly-close/">CryptoTicker</a></li>
+</ul></div>
+  </div>
+</section>
+
+<section id="secteurs">
+  <div class="sec-head"><span class="label">Rotation</span><h2>Secteurs gagnants et perdants</h2></div>
+  <div class="sectors">
+    <div><span class="label up">Profitent</span><ul>
+      <li><strong>Banques espagnoles et européennes</strong> : une majorité PP-Vox ouvre la voie à la fin de l’impôt bancaire exceptionnel.</li>
+      <li><strong>Pétrolières</strong> : pas de hausse des quotas OPEP+ et incidents revendiqués à Ormuz.</li>
+      <li><strong>Défense</strong> : déploiement pakistanais en Arabie saoudite, frappes de drones massives en Ukraine.</li>
+      <li><strong>Distribution américaine</strong> : Black Friday en ligne record (+11 %).</li>
+    </ul></div>
+    <div><span class="label down">Pâtissent</span><ul>
+      <li><strong>Cryptos et valeurs liées</strong> : krach du WLFI, USD1 à 0,94 $, sortie de Strategy des indices MSCI lundi.</li>
+      <li><strong>Semi-conducteurs</strong> : risque réglementaire autour des auditions de Jensen Huang et du MATCH Act (ASML).</li>
+      <li><strong>Transport aérien et chimie européenne</strong> : coûts du fret, de l’assurance et du kérosène toujours élevés.</li>
+      <li><strong>Luxe</strong> : objectifs d’analystes encore abaissés avant le PMI chinois.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="watchlist">
+  <div class="sec-head">
+    <span class="label">Ma watchlist</span>
+    <h2>Tes valeurs</h2>
+    <p class="note">Repères informatifs : niveaux techniques calculés sur un an de cours et consensus des analystes. Ce ne sont ni des prévisions ni des recommandations. Spécial dimanche : fondamentaux rafraîchis (consensus FactSet via Boursorama au 29 novembre, Zonebourse, FactSet). En premier, les valeurs à moins de 2 % d’un niveau. Cours de clôture du vendredi 27 novembre ; cryptos dimanche soir.</p>
+    <nav class="fiche-nav" aria-label="Fiches"><a href="#f-dji">Dow Jones</a><a href="#f-btcusd">Bitcoin</a><a href="#f-ttepa">TotalEnergies</a><a href="#f-bnppa">BNP Paribas</a><a href="#f-gspc">S&amp;P 500</a><a href="#f-asmlas">ASML Holding</a><a href="#f-glepa">Société Générale</a><a href="#f-ndx">Nasdaq 100</a><a href="#f-mcpa">LVMH</a><a href="#f-cl2pa">CL2</a><a href="#f-ethusd">Ether</a></nav>
+  </div>
+  <div class="fiches">
+<article class="fiche" id="f-dji">
+<div class="fiche-head"><h3>Dow Jones (^DJI)</h3><span class="fiche-price">50 775 · <span class="up">+1,18 % vendredi</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +5,6 %</span> · <span class="up">+3,42 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">Indice</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>Clôture de vendredi pile sur la MM200 (50 776, écart nul) ; R1 (51 106) à +0,7 % et MM50 (51 562) à +1,5 %.</strong> Pas de séance le week-end. Le Dow aborde lundi la semaine de l’emploi et des auditions de Jensen Huang juste sur sa moyenne de long terme : la première séance dira de quel côté il bascule.</p></div>
+<dl class="metrics"><div><dt>PER passé (DIA, 19/11)</dt><dd>≈ 19,6 (moy. 5 ans 22,7)</dd></div><div><dt>Écart MM200</dt><dd>≈ 0,0 %</dd></div><div><dt>Position 1 an</dt><dd>59 %</dd></div><div><dt>Tendance</dt><dd>Neutre : sur la MM200, sous la MM50</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 59 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 59.0%; transform: translateX(-100%)">MM200</span><span class="range-ma" style="left: 59.0%"></span>
+<span class="range-ma-label" style="left: 67.2%; transform: translateX(0)">MM50</span><span class="range-ma" style="left: 67.2%"></span>
+<span class="range-tick sup" style="left: 34.1%"></span><span class="range-tag sup" style="left: 34.1%">S2</span>
+<span class="range-tick sup" style="left: 47.8%"></span><span class="range-tag sup row2" style="left: 47.8%">S1</span>
+<span class="range-tick res" style="left: 62.4%"></span><span class="range-tag res" style="left: 62.4%">R1</span>
+<span class="range-tick res" style="left: 84.5%"></span><span class="range-tag res row2" style="left: 84.5%">R2</span>
+<span class="range-mark" style="left: 59.0%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 45 057</span><span>Plus haut 1 an 54 744</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>53 238</span><span>+4,9 %</span></li>
+<li class="ma"><span>MM50</span><span>51 562</span><span>+1,5 %</span></li>
+<li class="res"><span>R1</span><span>51 106</span><span>+0,7 %</span></li>
+<li class="ma"><span>MM200</span><span>50 776</span><span>+0,0 %</span></li>
+<li class="now"><span>Cours</span><span>50 775</span><span></span></li>
+<li class="sup"><span>S1</span><span>49 688</span><span>−2,1 %</span></li>
+<li class="sup"><span>S2</span><span>48 364</span><span>−4,7 %</span></li>
+</ol></div>
+<p>Peu chargé en semi-conducteurs, l’indice des 30 grandes valeurs a moins souffert de la purge sur l’IA de la mi-novembre et a signé la semaine dernière sa meilleure performance hebdomadaire depuis octobre 2022 (+5,5 % du 20 au 27 novembre). Son PER passé ≈ 19,6 reste sous sa moyenne sur cinq ans. Les risques identifiés pour la semaine : un emploi trop fort vendredi, qui confirmerait la hausse de la Fed du 9 décembre et relancerait celle de janvier, et un 10 ans américain à 4,94 %.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">51 106 (+0,7 %)</span><p class="note">R1 à 51 106, puis la MM50 (51 562) et R2 à 53 238 (+4,9 %), si l’emploi du 4 décembre ralentit sans s’effondrer.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">49 688 (−2,1 %)</span><p class="note">Un passage sous la MM200 ouvrirait S1 à 49 688, puis S2 à 48 364 (−4,7 %), si les taux longs repassent au-dessus de 5 %.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas d’objectif de consensus pour un indice ; voir le PER ci-dessus.</p></div></div>
+<p class="src">Sources : <a href="https://www.financialmarkets.com/article/the-fed-went-quiet-jensen-huang-goes-to-washington">FinancialMarkets.com</a> · <a href="https://www.gurufocus.com/economic_indicators/6778/nasdaq-100-pe-ratio">GuruFocus</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-btcusd">
+<div class="fiche-head"><h3>Bitcoin (BTC-USD)</h3><span class="fiche-price">59 572 $ · <span class="up">+0,42 % sur 24 h</span> <span class="ytd-box down" title="Performance depuis le 1er janvier">YTD −31,9 %</span> · <span class="down">−0,29 % sur 5 jours</span></span></div>
+<div class="tags"><span class="chip">Crypto</span><span class="chip hot">Spéculatif</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>Coincé entre S1 (59 109 $, −0,8 %) et R1 (60 074 $, +0,8 %).</strong> Clôture hebdomadaire ce soir à 1 h (heure de Paris) : sous 61 170 $, ce serait une huitième semaine de baisse d’affilée, une première depuis fin 2024 sur Kraken, et la plus basse clôture hebdomadaire depuis septembre 2024 sur Binance. Indice de peur et d’avidité à 11 (« peur extrême »). Le krach du jeton WLFI (−50 %) et le décrochage passager du stablecoin USD1 à 0,94 $ ont pesé sur le sentiment samedi.</p></div>
+<dl class="metrics"><div><dt>ETF US (semaine)</dt><dd>−1 643 M$</dd></div><div><dt>ETF US (novembre)</dt><dd>−5,78 Md$ (record, Farside)</dd></div><div><dt>Prix réalisé</dt><dd>≈ 53 205 $</dd></div><div><dt>Peur et avidité</dt><dd>11 (peur extrême)</dd></div><div><dt>Position 1 an</dt><dd>10 %</dd></div><div><dt>Tendance</dt><dd>Baissière, sous MM50 et MM200</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 10 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 38.5%; transform: translateX(-100%)">MM200</span><span class="range-ma" style="left: 38.5%"></span>
+<span class="range-ma-label" style="left: 42.5%; transform: translateX(0)">MM50</span><span class="range-ma" style="left: 42.5%"></span>
+<span class="range-tick sup" style="left: 6.5%"></span><span class="range-tag sup" style="left: 6.5%">S2</span>
+<span class="range-tick sup" style="left: 9.3%"></span><span class="range-tag sup row2" style="left: 9.3%">S1</span>
+<span class="range-tick res" style="left: 11.5%"></span><span class="range-tag res" style="left: 11.5%">R1</span>
+<span class="range-tick res" style="left: 17.0%"></span><span class="range-tag res row2" style="left: 17.0%">R2</span>
+<span class="range-mark" style="left: 10.4%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 55 150</span><span>Plus haut 1 an 97 861</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM50</span><span>73 311</span><span>+23,1 %</span></li>
+<li class="ma"><span>MM200</span><span>71 607</span><span>+20,2 %</span></li>
+<li class="res"><span>R2</span><span>62 422</span><span>+4,8 %</span></li>
+<li class="res"><span>R1</span><span>60 074</span><span>+0,8 %</span></li>
+<li class="now"><span>Cours</span><span>59 572</span><span></span></li>
+<li class="sup"><span>S1</span><span>59 109</span><span>−0,8 %</span></li>
+<li class="sup"><span>S2</span><span>57 912</span><span>−2,8 %</span></li>
+</ol></div>
+<p>Pas de fondamentaux classiques : flux, adoption et régulation priment. Le bitcoin a ignoré le rebond de Wall Street : les ETF américains ont encore perdu 1,64 Md$ sur la semaine et le mois de novembre est le pire jamais enregistré en sorties. Le prix réalisé (prix moyen d’acquisition des bitcoins en circulation), ≈ 53 200 $, n’a pas été enfoncé en clôture dans ce cycle : c’est le plancher que surveillent les analystes de Galaxy, qui jugent décisive une clôture quotidienne sous 58 525 $. Strategy, détenteur de plus de bitcoins que tout autre groupe coté (prix moyen 75 446 $), sort lundi des indices MSCI.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">60 074 $ (+0,8 %)</span><p class="note">R1 à 60 074 $, puis R2 à 62 422 $ (+4,8 %), si les ETF repassent en entrées nettes et si la clôture hebdomadaire reprend 61 170 $.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">59 109 $ (−0,8 %)</span><p class="note">S1 à 59 109 $, puis S2 à 57 912 $ (−2,8 %) et le plus bas annuel de 55 150 $, si les sorties continuent ou si la sortie MSCI de Strategy déclenche des ventes.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas de consensus d’objectif fiable pour une crypto.</p></div></div>
+<p class="src">Sources : <a href="https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-29-november">The Sunday Crypto Desk</a> · <a href="https://cryptoticker.io/en/bitcoin-price-59500-eighth-losing-week-weekly-close/">CryptoTicker</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-ttepa">
+<div class="fiche-head"><h3>TotalEnergies (TTE.PA)</h3><span class="fiche-price">78,56 € · <span class="up">+0,26 % vendredi</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +41,3 %</span> · <span class="up">+0,47 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">Value</span><span class="chip">Cyclique</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>R1 (79,18 €) à +0,8 %, MM50 (79,73 €) à +1,5 %.</strong> L’OPEP+ s’est séparée dimanche sans publier d’objectifs pour 2027 ni modifier ses quotas, en citant les attaques contre les infrastructures énergétiques comme un risque pour l’offre. Les Gardiens de la révolution iraniens affirment que deux pétroliers, dont un supertanker de plus de 2 millions de barils, ont heurté des mines à Ormuz (non confirmé de source indépendante). Les deux nouvelles jouent plutôt en faveur du baril lundi.</p></div>
+<dl class="metrics"><div><dt>PER estimé 2026</dt><dd>6,6 (2027 : 7,2 ; moy. 2021-25 ≈ 8,8)</dd></div><div><dt>Rendement 2026e</dt><dd>4,85 % (3,80 €)</dd></div><div><dt>Dette nette / Ebitda</dt><dd>≈ 0,35x (2026e)</dd></div><div><dt>Rendement FCF 2026e</dt><dd>≈ 11,7 %</dd></div><div><dt>Position 1 an</dt><dd>77 %</dd></div><div><dt>Tendance</dt><dd>Neutre : sous la MM50, au-dessus de la MM200</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 77 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 69.3%">MM200</span><span class="range-ma" style="left: 69.3%"></span>
+<span class="range-ma-label" style="left: 81.0%">MM50</span><span class="range-ma" style="left: 81.0%"></span>
+<span class="range-tick sup" style="left: 63.5%"></span><span class="range-tag sup" style="left: 63.5%">S2</span>
+<span class="range-tick sup" style="left: 72.5%"></span><span class="range-tag sup row2" style="left: 72.5%">S1</span>
+<span class="range-tick res" style="left: 79.3%"></span><span class="range-tag res" style="left: 79.3%">R1</span>
+<span class="range-tick res" style="left: 85.6%"></span><span class="range-tag res row2" style="left: 85.6%">R2</span>
+<span class="range-mark" style="left: 77.4%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 53,29</span><span>Plus haut 1 an 85,94</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>81,25</span><span>+3,4 %</span></li>
+<li class="ma"><span>MM50</span><span>79,73</span><span>+1,5 %</span></li>
+<li class="res"><span>R1</span><span>79,18</span><span>+0,8 %</span></li>
+<li class="now"><span>Cours</span><span>78,56</span><span></span></li>
+<li class="sup"><span>S1</span><span>76,95</span><span>−2,0 %</span></li>
+<li class="ma"><span>MM200</span><span>75,92</span><span>−3,4 %</span></li>
+<li class="sup"><span>S2</span><span>74,01</span><span>−5,8 %</span></li>
+</ol></div>
+<p>Pourquoi « Value » et « Cyclique » : un PER 2026 de 6,6 selon le consensus FactSet compilé par Boursorama et un rendement attendu de 4,85 %, sur un bénéfice par action estimé à 11,89 € en 2026, plus du double de 2025 (5,81 €) grâce à un baril dopé par la guerre avec l’Iran ; le recul attendu en 2027 (10,83 €) explique la remontée du PER. Le bilan est peu endetté et le cash-flow libre élevé. Le titre reste pris entre ses deux moyennes mobiles : le marché arbitre entre les tensions dans le Golfe et l’excédent mondial attendu en 2027 (≈ 5 Mb/j selon Rystad). Deuxième acompte de 0,90 € versé le 31 décembre.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">79,18 € (+0,8 %)</span><p class="note">R1 à 79,18 € et la MM50, puis R2 à 81,25 € (+3,4 %), si les incidents d’Ormuz sont confirmés ou si l’OPEP+ prolonge le statu quo en 2027.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">76,95 € (−2,0 %)</span><p class="note">S1 à 76,95 €, puis la MM200 (75,92 €) et S2 à 74,01 € (−5,8 %), si l’OPEP+ annonce des quotas 2027 généreux ou en cas de détente avec Téhéran.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">91,68 € (+16,7 %)</span><p class="note">Objectif médian Boursorama/FactSet (24/11) ; 26 analystes, dont 16 à l’achat ou au renforcement ; fourchette en euros n.d.</p></div></div>
+<p class="src">Sources : <a href="https://www.boursorama.com/cours/consensus/1rPTTE/">Boursorama (consensus)</a> · <a href="https://abcnews.com/Business/wireStory/major-opec-members-end-meeting-disclosing-2027-production-138518175">AP via ABC News</a> · <a href="https://www.easybourse.com/action-consensus/totalenergies-se/FR0000120271-25">EasyBourse</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-bnppa">
+<div class="fiche-head"><h3>BNP Paribas (BNP.PA)</h3><span class="fiche-price">91,92 € · <span class="up">+1,41 % vendredi</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +13,8 %</span> · <span class="up">+2,65 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">Value</span><span class="chip">Cyclique</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>Juste au-dessus de la MM50 (91,68 €, −0,3 %) ; R1 (94,94 €) à +3,3 %.</strong> Lundi, première séance après la perspective négative de S&amp;P sur la France (vendredi soir) et après le vote espagnol. Une majorité PP-Vox à Madrid est plutôt lue comme favorable aux banques espagnoles (fin de l’impôt exceptionnel évoquée), un facteur de sentiment pour le secteur bancaire européen.</p></div>
+<dl class="metrics"><div><dt>PER estimé 2026</dt><dd>7,7 (2027 : 6,9 ; moy. 2021-25 ≈ 7,3)</dd></div><div><dt>Rendement 2026e</dt><dd>6,7 % (6,00 €)</dd></div><div><dt>Cours / actif net 2026e</dt><dd>≈ 0,83x</dd></div><div><dt>ROTE 9 mois</dt><dd>13,2 %</dd></div><div><dt>Ratio CET1</dt><dd>12,9 % au 30/09</dd></div><div><dt>Position 1 an</dt><dd>47 %</dd></div><div><dt>Tendance</dt><dd>Neutre : sur la MM50, sous la MM200</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 47 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 46.6%">MM50</span><span class="range-ma" style="left: 46.6%"></span>
+<span class="range-ma-label" style="left: 55.8%">MM200</span><span class="range-ma" style="left: 55.8%"></span>
+<span class="range-tick sup" style="left: 31.3%"></span><span class="range-tag sup" style="left: 31.3%">S2</span>
+<span class="range-tick sup" style="left: 38.2%"></span><span class="range-tag sup row2" style="left: 38.2%">S1</span>
+<span class="range-tick res" style="left: 54.5%"></span><span class="range-tag res" style="left: 54.5%">R1</span>
+<span class="range-tick res" style="left: 60.1%"></span><span class="range-tag res row2" style="left: 60.1%">R2</span>
+<span class="range-mark" style="left: 47.2%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 72,34</span><span>Plus haut 1 an 113,82</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>97,25</span><span>+5,8 %</span></li>
+<li class="ma"><span>MM200</span><span>95,49</span><span>+3,9 %</span></li>
+<li class="res"><span>R1</span><span>94,94</span><span>+3,3 %</span></li>
+<li class="now"><span>Cours</span><span>91,92</span><span></span></li>
+<li class="ma"><span>MM50</span><span>91,68</span><span>−0,3 %</span></li>
+<li class="sup"><span>S1</span><span>88,17</span><span>−4,1 %</span></li>
+<li class="sup"><span>S2</span><span>85,32</span><span>−7,2 %</span></li>
+</ol></div>
+<p>Pourquoi « Value » et « Cyclique » : la banque se paie 7,7 fois ses bénéfices 2026 estimés (11,58 € par action), en ligne avec sa moyenne récente, et ≈ 0,83 fois son actif net par action attendu fin 2026 (110,86 €), pour une rentabilité des fonds propres tangibles de 13,2 % sur neuf mois. Le dividende attendu (6,00 € au titre de 2026) porte le rendement à 6,7 %, auquel s’ajoute un rachat d’actions de 1,3 Md€. La hausse de taux de la BCE attendue le 17 décembre soutient la marge d’intérêt ; la récession technique en France et l’écart OAT-Bund pèsent sur le coût du risque et la valorisation.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">94,94 € (+3,3 %)</span><p class="note">R1 à 94,94 €, puis la MM200 (95,49 €) et R2 à 97,25 € (+5,8 %), si l’OAT encaisse sans tension la décision de S&amp;P.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">88,17 € (−4,1 %)</span><p class="note">Un retour sous la MM50 ouvrirait S1 à 88,17 €, puis S2 à 85,32 € (−7,2 %), si l’écart OAT-Bund se tend avec le budget.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">118,49 € (+28,9 %)</span><p class="note">Objectif médian Boursorama/FactSet (24/11) ; 24 analystes, 16 à l’achat ou à la surperformance ; fourchette 96,50 à 142 € (Zonebourse, 20/11).</p></div></div>
+<p class="src">Sources : <a href="https://www.boursorama.com/cours/consensus/1rPBNP/">Boursorama (consensus)</a> · <a href="https://www.ig.com/uk/news-and-trade-ideas/how-to-trade-the-spanish-election--from-banks-to-bonds-261126">IG</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-gspc">
+<div class="fiche-head"><h3>S&amp;P 500 (^GSPC)</h3><span class="fiche-price">7 297 · <span class="up">+1,60 % vendredi</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +6,6 %</span> · <span class="up">+1,70 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">Indice</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>MM200 (7 354) à +0,8 %, au-dessus du cours.</strong> Après sa meilleure semaine depuis avril 2025 (+5,6 % du 20 au 27 novembre), l’indice reste ≈ 7 % sous son record du 6 octobre. Dimanche, la Maison Blanche (Kevin Hassett) a évoqué des garde-fous renforcés si les puces les plus récentes de Nvidia étaient bien arrivées en Chine, après les révélations de Bloomberg sur un centre de données de Shanghai.</p></div>
+<dl class="metrics"><div><dt>PER 12 mois (FactSet)</dt><dd>17,1 au 20/11 ; ≈ 18,1 après le rebond</dd></div><div><dt>Moyennes</dt><dd>5 ans 19,8 ; 10 ans 19,1</dd></div><div><dt>Écart MM200</dt><dd>−0,8 %</dd></div><div><dt>Position 1 an</dt><dd>64 %</dd></div><div><dt>Tendance</dt><dd>Baissière, sous MM50 et MM200 ; MM200 à portée</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 64 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 67.9%">MM200</span><span class="range-ma" style="left: 67.9%"></span>
+<span class="range-ma-label" style="left: 83.7%">MM50</span><span class="range-ma" style="left: 83.7%"></span>
+<span class="range-tick sup" style="left: 30.2%"></span><span class="range-tag sup" style="left: 30.2%">S2</span>
+<span class="range-tick sup" style="left: 42.3%"></span><span class="range-tag sup row2" style="left: 42.3%">S1</span>
+<span class="range-tick res" style="left: 81.7%"></span><span class="range-tag res" style="left: 81.7%">R1</span>
+<span class="range-tick res" style="left: 97.2%"></span><span class="range-tag res row2" style="left: 97.2%">R2</span>
+<span class="range-mark" style="left: 64.1%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 6 317</span><span>Plus haut 1 an 7 845</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>7 802</span><span>+6,9 %</span></li>
+<li class="ma"><span>MM50</span><span>7 596</span><span>+4,1 %</span></li>
+<li class="res"><span>R1</span><span>7 566</span><span>+3,7 %</span></li>
+<li class="ma"><span>MM200</span><span>7 354</span><span>+0,8 %</span></li>
+<li class="now"><span>Cours</span><span>7 297</span><span></span></li>
+<li class="sup"><span>S1</span><span>6 964</span><span>−4,6 %</span></li>
+<li class="sup"><span>S2</span><span>6 778</span><span>−7,1 %</span></li>
+</ol></div>
+<p>Le multiple de 17,1 fois les bénéfices des douze prochains mois calculé par FactSet au 20 novembre était au plus bas depuis plus de trois ans, les estimations de bénéfices ayant progressé bien plus vite que les cours depuis janvier (+33,6 % contre +7,4 % au 5 novembre). Le rebond de la semaine le ramène ≈ 18 (calcul à bénéfices inchangés), toujours sous ses moyennes. La tendance n’est pas réparée : l’indice reste sous ses deux moyennes mobiles, avec une Fed qui devrait relever ses taux le 9 décembre et les nouveaux droits de douane proposés sur 14 économies.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">7 354 (+0,8 %)</span><p class="note">La MM200 à 7 354, puis R1 à 7 566 (+3,7 %), si l’emploi du 4 décembre n’alimente pas une deuxième hausse de la Fed en janvier.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">6 964 (−4,6 %)</span><p class="note">S1 à 6 964, puis S2 à 6 778 (−7,1 %), si les auditions de Jensen Huang débouchent sur un gel des ventes de Blackwell ou si l’emploi relance les taux.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas d’objectif de consensus pour un indice ; prochaine mise à jour FactSet le 4 décembre.</p></div></div>
+<p class="src">Sources : <a href="https://insight.factset.com/sp-500-earnings-season-update-november-6-2026">FactSet</a> · <a href="https://www.yahoo.com/news/politics/articles/hassett-us-may-tighter-nvidia-184019772.html">Yahoo News</a> · <a href="https://www.financialmarkets.com/article/the-fed-went-quiet-jensen-huang-goes-to-washington">FinancialMarkets.com</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-asmlas">
+<div class="fiche-head"><h3>ASML Holding (ASML.AS)</h3><span class="fiche-price">1 198 € · <span class="up">+2,55 % vendredi</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +30,0 %</span> · <span class="up">+2,57 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">Croissance</span><span class="chip">Qualité</span><span class="chip hot">Décotée</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>R1 (1 211 €) à +1,1 %.</strong> Le sort du MATCH Act se joue en décembre : le porte-parole du sénateur Pete Ricketts, principal parrain du texte, attend son intégration à la loi de défense (NDAA) ; le ministre néerlandais du Commerce extérieur, Sjoerd Sjoerdsma, a prévenu que La Haye résisterait à son application. Les révélations sur des puces Nvidia détournées vers la Chine renforcent le camp des partisans de contrôles plus stricts.</p></div>
+<dl class="metrics"><div><dt>PER estimé 2026</dt><dd>27,5 (2027 : 19,8 ; moy. 2021-25 ≈ 38,4)</dd></div><div><dt>Rendement 2026e</dt><dd>≈ 0,8 %</dd></div><div><dt>Trésorerie nette 2026e</dt><dd>≈ 14,4 Md€</dd></div><div><dt>Rendement FCF 2026e</dt><dd>≈ 3,4 %</dd></div><div><dt>Position 1 an</dt><dd>38 %</dd></div><div><dt>Tendance</dt><dd>Baissière, sous MM50 et MM200</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 38 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 61.1%; transform: translateX(-100%)">MM200</span><span class="range-ma" style="left: 61.1%"></span>
+<span class="range-ma-label" style="left: 64.4%; transform: translateX(0)">MM50</span><span class="range-ma" style="left: 64.4%"></span>
+<span class="range-tick sup" style="left: 28.8%"></span><span class="range-tag sup" style="left: 28.8%">S2</span>
+<span class="range-tick sup" style="left: 34.3%"></span><span class="range-tag sup row2" style="left: 34.3%">S1</span>
+<span class="range-tick res" style="left: 39.4%"></span><span class="range-tag res" style="left: 39.4%">R1</span>
+<span class="range-tick res" style="left: 42.7%"></span><span class="range-tag res row2" style="left: 42.7%">R2</span>
+<span class="range-mark" style="left: 37.9%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 866</span><span>Plus haut 1 an 1 741</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM50</span><span>1 430</span><span>+19,4 %</span></li>
+<li class="ma"><span>MM200</span><span>1 401</span><span>+16,9 %</span></li>
+<li class="res"><span>R2</span><span>1 240</span><span>+3,5 %</span></li>
+<li class="res"><span>R1</span><span>1 211</span><span>+1,1 %</span></li>
+<li class="now"><span>Cours</span><span>1 198</span><span></span></li>
+<li class="sup"><span>S1</span><span>1 166</span><span>−2,7 %</span></li>
+<li class="sup"><span>S2</span><span>1 118</span><span>−6,7 %</span></li>
+</ol></div>
+<p>Pourquoi « Croissance », « Qualité » et « Décotée » : seul fabricant mondial de machines de lithographie à ultraviolet extrême, sans dette nette, avec un PER 2026 de 27,5 selon le consensus Boursorama, nettement sous sa moyenne 2021-2025, et un bénéfice attendu en forte hausse en 2027. Deux risques dominent : le sentiment sur l’IA et la Chine (29,1 % du chiffre d’affaires l’an dernier, ≈ 20 % attendus cette année). Le MATCH Act donnerait 150 jours aux alliés pour aligner leurs contrôles, faute de quoi Washington pourrait bloquer les scanners DUV à immersion et leur entretien chez SMIC, Huawei, Hua Hong, CXMT et YMTC. Prochains résultats le 27 janvier.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">1 211 € (+1,1 %)</span><p class="note">R1 à 1 211 €, puis R2 à 1 240 € (+3,5 %), si le MATCH Act est amendé ou sort de la NDAA.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">1 166 € (−2,7 %)</span><p class="note">S1 à 1 166 €, puis S2 à 1 118 € (−6,7 %), si le texte avance en l’état au Congrès.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">2 073 € (+73,0 %)</span><p class="note">Objectif Boursorama/FactSet (29/11) ; Zonebourse : 2 096 € en moyenne, fourchette 1 288 à 2 507 €, 41 analystes.</p></div></div>
+<p class="src">Sources : <a href="https://www.boursorama.com/cours/1rAASML/">Boursorama</a> · <a href="https://www.zonebourse.com/cours/action/ASML-HOLDING-N-V-162166628/consensus/">Zonebourse</a> · <a href="https://en.coinotag.com/asml-us-match-act-china-revenue-dutch-pushback">Coinotag</a> · <a href="https://bits-chips.com/article/iran-war-deadlock-gave-asml-reprieve-from-us-china-crackdown/">Bits&amp;Chips</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-glepa">
+<div class="fiche-head"><h3>Société Générale (GLE.PA)</h3><span class="fiche-price">64,37 € · <span class="up">+2,08 % vendredi</span> <span class="ytd-box down" title="Performance depuis le 1er janvier">YTD −6,3 %</span> · <span class="up">+4,26 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">Value</span><span class="chip">Cyclique</span><span class="chip hot">Décotée</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>S1 (63,12 €) à −1,9 %, MM50 (65,07 €) à +1,1 %, R1 (65,38 €) à +1,6 %.</strong> Valeur de la watchlist la plus exposée au risque souverain français : lundi sera la première séance après la perspective négative de S&amp;P. Le ministre de l’Économie, Roland Lescure, a promis samedi de nouvelles économies ; le Sénat doit voter le budget 2027 le 9 décembre.</p></div>
+<dl class="metrics"><div><dt>PER estimé 2026</dt><dd>7,6 (2027 : 6,6 ; moy. 2021-25 ≈ 9,0)</dd></div><div><dt>Rendement 2026e</dt><dd>3,3 % (2,03 €)</dd></div><div><dt>Cours / actif net 2026e</dt><dd>≈ 0,70x</dd></div><div><dt>ROTE T3</dt><dd>13,0 % (9 mois 12,3 %)</dd></div><div><dt>Ratio CET1</dt><dd>13,4 % au 30/09</dd></div><div><dt>Position 1 an</dt><dd>22 %</dd></div><div><dt>Tendance</dt><dd>Baissière, sous MM50 et MM200</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 22 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 24.7%">MM50</span><span class="range-ma" style="left: 24.7%"></span>
+<span class="range-ma-label" style="left: 46.4%">MM200</span><span class="range-ma" style="left: 46.4%"></span>
+<span class="range-tick sup" style="left: 13.1%"></span><span class="range-tag sup" style="left: 13.1%">S2</span>
+<span class="range-tick sup" style="left: 17.3%"></span><span class="range-tag sup row2" style="left: 17.3%">S1</span>
+<span class="range-tick res" style="left: 25.9%"></span><span class="range-tag res" style="left: 25.9%">R1</span>
+<span class="range-tick res" style="left: 36.4%"></span><span class="range-tag res row2" style="left: 36.4%">R2</span>
+<span class="range-mark" style="left: 22.0%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 58,59</span><span>Plus haut 1 an 84,82</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM200</span><span>70,76</span><span>+9,9 %</span></li>
+<li class="res"><span>R2</span><span>68,15</span><span>+5,9 %</span></li>
+<li class="res"><span>R1</span><span>65,38</span><span>+1,6 %</span></li>
+<li class="ma"><span>MM50</span><span>65,07</span><span>+1,1 %</span></li>
+<li class="now"><span>Cours</span><span>64,37</span><span></span></li>
+<li class="sup"><span>S1</span><span>63,12</span><span>−1,9 %</span></li>
+<li class="sup"><span>S2</span><span>62,02</span><span>−3,7 %</span></li>
+</ol></div>
+<p>Pourquoi « Value », « Cyclique » et « Décotée » : la banque se paie 7,6 fois ses bénéfices 2026 estimés (8,15 € par action), contre ≈ 9 en moyenne sur 2021-2025, et ≈ 0,7 fois son actif net par action attendu fin 2026 (92,11 €), alors que sa rentabilité des fonds propres tangibles (13,0 % au troisième trimestre) dépasse sa cible. Le consensus attend une nette hausse du dividende (2,03 € au titre de 2026, contre 1,61 €), une large part du retour à l’actionnaire passant aussi par les rachats. Le titre reste à 22 % de sa fourchette annuelle et ≈ 9 % sous sa MM200 : le marché lui applique la décote française la plus forte.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">65,38 € (+1,6 %)</span><p class="note">La MM50 (65,07 €), puis R1 à 65,38 € et R2 à 68,15 € (+5,9 %), si l’OAT absorbe la décision de S&amp;P sans s’écarter du Bund.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">63,12 € (−1,9 %)</span><p class="note">S1 à 63,12 €, puis S2 à 62,02 € (−3,7 %), si l’écart OAT-Bund s’élargit ou si le budget s’enlise au Sénat.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">86,75 € (+34,8 %)</span><p class="note">Objectif médian Boursorama/FactSet (24/11) ; 23 analystes, 14 à l’achat ou à la surperformance ; fourchette 76 à 103 € (Zonebourse, 20/11).</p></div></div>
+<p class="src">Sources : <a href="https://www.boursorama.com/cours/consensus/1rPGLE/">Boursorama (consensus)</a> · <a href="https://www.timefrance.fr/politique/budget-2027-lecornu-enlise-tend-la-main-mais-verrouille-le-deficit-a-5/">Time France</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-ndx">
+<div class="fiche-head"><h3>Nasdaq 100 (^NDX)</h3><span class="fiche-price">26 726 · <span class="up">+2,61 % vendredi</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +5,8 %</span> · <span class="up">+0,79 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">Indice</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>R1 (27 176) à +1,7 %.</strong> Semaine décisive pour Nvidia, premier poids de l’indice : audition à huis clos de Jensen Huang mardi devant trois commissions de la Chambre, puis audition publique jeudi devant la commission bancaire du Sénat. Dimanche, le futur président de la commission du Renseignement de la Chambre a demandé que l’enquête se concentre sur Alice Huang, liée au centre de données de Shanghai où des systèmes Blackwell ont été installés selon Bloomberg.</p></div>
+<dl class="metrics"><div><dt>PER prévisionnel</dt><dd>≈ 17,9 (19/11) à 22,6 (27/11) selon la source</dd></div><div><dt>PER passé</dt><dd>≈ 24,7 (GuruFocus, 25/11)</dd></div><div><dt>Écart MM200</dt><dd>−4,9 %</dd></div><div><dt>Position 1 an</dt><dd>46 %</dd></div><div><dt>Tendance</dt><dd>Baissière, sous MM50 et MM200</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 46 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 61.7%">MM200</span><span class="range-ma" style="left: 61.7%"></span>
+<span class="range-ma-label" style="left: 72.4%">MM50</span><span class="range-ma" style="left: 72.4%"></span>
+<span class="range-tick sup" style="left: 27.6%"></span><span class="range-tag sup" style="left: 27.6%">S2</span>
+<span class="range-tick sup" style="left: 35.9%"></span><span class="range-tag sup row2" style="left: 35.9%">S1</span>
+<span class="range-tick res" style="left: 50.9%"></span><span class="range-tag res" style="left: 50.9%">R1</span>
+<span class="range-tick res" style="left: 69.0%"></span><span class="range-tag res row2" style="left: 69.0%">R2</span>
+<span class="range-mark" style="left: 45.6%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 22 841</span><span>Plus haut 1 an 31 361</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM50</span><span>29 010</span><span>+8,5 %</span></li>
+<li class="res"><span>R2</span><span>28 722</span><span>+7,5 %</span></li>
+<li class="ma"><span>MM200</span><span>28 099</span><span>+5,1 %</span></li>
+<li class="res"><span>R1</span><span>27 176</span><span>+1,7 %</span></li>
+<li class="now"><span>Cours</span><span>26 726</span><span></span></li>
+<li class="sup"><span>S1</span><span>25 898</span><span>−3,1 %</span></li>
+<li class="sup"><span>S2</span><span>25 191</span><span>−5,7 %</span></li>
+</ol></div>
+<p>Après un plus bas proche du seuil de marché baissier le 20 novembre, l’indice a regagné ≈ 7 % en quatre séances avec le retour de Jensen Huang chez Nvidia. Les mesures de valorisation divergent fortement selon les fournisseurs (de ≈ 17 à ≈ 23 fois les bénéfices attendus), mais toutes situent l’indice sous sa médiane de cinq ans. Le fond du doute demeure : rentabilité des dépenses d’infrastructure de l’IA, de plus en plus financées par la dette (obligations CoreWeave vers 75 % du pair), contrôles à l’exportation vers la Chine et l’Asie du Sud-Est, et une Fed qui devrait monter ses taux le 9 décembre. Résultats de Marvell mardi, de Salesforce et Snowflake mercredi.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">27 176 (+1,7 %)</span><p class="note">R1 à 27 176, puis R2 à 28 722 (+7,5 %), au-dessus de la MM200, si les auditions écartent un gel des ventes de Blackwell.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">25 898 (−3,1 %)</span><p class="note">S1 à 25 898, puis S2 à 25 191 (−5,7 %), si le Congrès durcit les contrôles ou si l’emploi relance les taux longs.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas d’objectif de consensus pour un indice ; voir le PER ci-dessus.</p></div></div>
+<p class="src">Sources : <a href="https://dollarliquidity.com/en/valuation/nasdaq-100-forward-pe">Dollar Liquidity</a> · <a href="https://trendonify.com/united-states/stock-market/nasdaq-100/forward-pe-ratio">Trendonify</a> · <a href="https://www.japantimes.co.jp/business/2026/11/29/tech/nvidia-blackwell-tech-china-alice-huang/">Japan Times (Bloomberg)</a> · <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262326656-week-ahead-jensen-huang-congress-nvidia-gtc-aws-us-nonfarm-tradingkey">TradingKey</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-mcpa">
+<div class="fiche-head"><h3>LVMH (MC.PA)</h3><span class="fiche-price">400,95 € · <span class="down">−0,02 % vendredi</span> <span class="ytd-box down" title="Performance depuis le 1er janvier">YTD −37,8 %</span> · <span class="up">+4,97 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">Qualité</span><span class="chip">Cyclique</span><span class="chip hot">Décotée</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>MM50 (393,27 €) à −1,9 %.</strong> Lundi est le dernier jour pour acheter le titre avec droit à l’acompte de 5,50 €, détaché mardi 1er décembre (baisse mécanique du cours d’autant, ≈ 1,4 %) et versé le 3. La MM50 pourrait donc être testée dès mardi sans que cela traduise une nouvelle. Fin de semaine dernière, Jefferies a abaissé son objectif de 415 à 380 €, JP Morgan de 500 à 455 €, Goldman Sachs de 495 à 490 € ; Oddo BHF (454 €) juge la valorisation attractive.</p></div>
+<dl class="metrics"><div><dt>PER estimé 2026</dt><dd>17,4 (2027 : 16,0 ; moy. 2021-25 ≈ 26,7)</dd></div><div><dt>Rendement 2026e</dt><dd>3,4 % (13,00 €)</dd></div><div><dt>Dette nette / Ebitda</dt><dd>≈ 1,0x (2026e)</dd></div><div><dt>Rendement FCF 2026e</dt><dd>≈ 5,2 %</dd></div><div><dt>Position 1 an</dt><dd>9 %</dd></div><div><dt>Tendance</dt><dd>Baissière de fond : sous la MM200, sur la MM50</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 9 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 6.3%">MM50</span><span class="range-ma" style="left: 6.3%"></span>
+<span class="range-ma-label" style="left: 28.5%">MM200</span><span class="range-ma" style="left: 28.5%"></span>
+<span class="range-tick sup" style="left: 0.9%"></span><span class="range-tag sup" style="left: 0.9%">S1</span>
+<span class="range-tick res" style="left: 19.9%"></span><span class="range-tag res row2" style="left: 19.9%">R1</span>
+<span class="range-tick res" style="left: 23.9%"></span><span class="range-tag res" style="left: 23.9%">R2</span>
+<span class="range-mark" style="left: 9.1%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 375,65</span><span>Plus haut 1 an 654,30</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM200</span><span>454,93</span><span>+13,5 %</span></li>
+<li class="res"><span>R2</span><span>442,28</span><span>+10,3 %</span></li>
+<li class="res"><span>R1</span><span>431,15</span><span>+7,5 %</span></li>
+<li class="now"><span>Cours</span><span>400,95</span><span></span></li>
+<li class="ma"><span>MM50</span><span>393,27</span><span>−1,9 %</span></li>
+<li class="sup"><span>S1</span><span>378,14</span><span>−5,7 %</span></li>
+</ol></div>
+<p>Pourquoi « Qualité », « Cyclique » et « Décotée » : des marques fortes, une dette modérée et un cash-flow libre solide, mais une forte sensibilité aux consommateurs chinois et américains ; avec un PER 2026 de 17,4 (bénéfice par action attendu à 21,97 €, quasi stable sur 2025) contre ≈ 27 en moyenne sur 2021-2025, l’écart à l’historique est net. Le chiffre d’affaires sur neuf mois recule de 1,6 %. Le marché attend une reprise asiatique qui tarde ; Jefferies estime qu’une fin d’année difficile est déjà dans les cours. Le Black Friday américain a battu un record en ligne (13,1 Md$, +11 %), indice d’une consommation encore solide aux États-Unis.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">431,15 € (+7,5 %)</span><p class="note">R1 à 431,15 €, puis R2 à 442,28 € (+10,3 %), si les ventes des fêtes confirment la résistance du consommateur américain et si les révisions d’objectifs s’arrêtent.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">378,14 € (−5,7 %)</span><p class="note">S1 à 378,14 €, puis le plus bas annuel de 375,65 € (−6,3 %), si la MM50 cède après le détachement et que les baisses d’objectifs se poursuivent.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">482,17 € (+20,3 %)</span><p class="note">Objectif médian Boursorama/FactSet (24/11) ; 30 analystes, 16 à l’achat ou au renforcement ; fourchette ≈ 380 à 590 €.</p></div></div>
+<p class="src">Sources : <a href="https://www.boursorama.com/cours/consensus/1rPMC/">Boursorama (consensus)</a> · <a href="https://www.zonebourse.com/actualite-bourse/jefferies-reste-sceptique-sur-lvmh-l-objectif-de-cours-reduit-ce7851d9dc8cf722">Zonebourse</a> · <a href="https://www.optionfinance.fr/info-financiere-en-continu/d/2026-11-23-oddo-bhf-reduit-sa-cible-sur-lvmh-mais-juge-la-valorisation-attractive.html">Option Finance</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-cl2pa">
+<div class="fiche-head"><h3>Amundi MSCI USA Daily x2 (CL2.PA)</h3><span class="fiche-price">31,10 € · <span class="up">+2,10 % vendredi</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +24,2 %</span> · <span class="up">+6,89 % sur 5 séances</span></span></div>
+<div class="tags"><span class="chip">ETF à levier x2</span><span class="chip hot">Spéculatif</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>Aucun niveau à moins de 2 % : S1 (30,46 €) à −2,1 %, R1 (31,80 €) à +2,3 %.</strong> L’ETF ouvrira lundi sur le différentiel entre la clôture parisienne de vendredi et celle de Wall Street, puis réagira à l’euro, qui recule à 1,0941 $ dans les échanges du dimanche (−0,3 %), ce qui gonfle mécaniquement la valeur en euros d’actifs en dollars.</p></div>
+<dl class="metrics"><div><dt>Frais courants</dt><dd>0,50 %</dd></div><div><dt>Encours</dt><dd>1,19 Md€ (11/11)</dd></div><div><dt>Réplication</dt><dd>Synthétique (swap)</dd></div><div><dt>Position 1 an</dt><dd>70 %</dd></div><div><dt>Tendance</dt><dd>Neutre : au-dessus de la MM200, sous la MM50</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 70 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 58.5%">MM200</span><span class="range-ma" style="left: 58.5%"></span>
+<span class="range-ma-label" style="left: 83.1%">MM50</span><span class="range-ma" style="left: 83.1%"></span>
+<span class="range-tick sup" style="left: 57.2%"></span><span class="range-tag sup" style="left: 57.2%">S2</span>
+<span class="range-tick sup" style="left: 65.2%"></span><span class="range-tag sup row2" style="left: 65.2%">S1</span>
+<span class="range-tick res" style="left: 75.7%"></span><span class="range-tag res" style="left: 75.7%">R1</span>
+<span class="range-tick res" style="left: 83.9%"></span><span class="range-tag res row2" style="left: 83.9%">R2</span>
+<span class="range-mark" style="left: 70.2%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 22,15</span><span>Plus haut 1 an 34,90</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>32,85</span><span>+5,6 %</span></li>
+<li class="ma"><span>MM50</span><span>32,75</span><span>+5,3 %</span></li>
+<li class="res"><span>R1</span><span>31,80</span><span>+2,3 %</span></li>
+<li class="now"><span>Cours</span><span>31,10</span><span></span></li>
+<li class="sup"><span>S1</span><span>30,46</span><span>−2,1 %</span></li>
+<li class="ma"><span>MM200</span><span>29,61</span><span>−4,8 %</span></li>
+<li class="sup"><span>S2</span><span>29,44</span><span>−5,3 %</span></li>
+</ol></div>
+<p>L’ETF double chaque jour la variation du MSCI USA convertie en euros. Le levier est remis à zéro chaque séance : sur plusieurs jours, la performance s’écarte du double de celle de l’indice, en plus ou en moins, et les phases de forte volatilité sans tendance l’érodent. Sur cinq séances, +6,9 % contre +1,7 % pour le S&amp;P 500 (fenêtre décalée par Thanksgiving) ; depuis janvier, +24,2 % contre +6,6 %. Pour la valorisation sous-jacente, voir la fiche S&amp;P 500.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">31,80 € (+2,3 %)</span><p class="note">R1 à 31,80 €, puis R2 à 32,85 € (+5,6 %) près de la MM50, si le S&amp;P 500 reprend sa MM200.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">30,46 € (−2,1 %)</span><p class="note">S1 à 30,46 €, puis S2 à 29,44 € (−5,3 %) sous la MM200 (29,61 €), si Wall Street rechute ; le levier double l’amplitude.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas de consensus pour un ETF : voir les fiches S&amp;P 500 et Nasdaq 100.</p></div></div>
+<p class="src">Sources : caractéristiques de l’émetteur reprises de l’édition du 28 novembre · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+
+<article class="fiche" id="f-ethusd">
+<div class="fiche-head"><h3>Ether (ETH-USD)</h3><span class="fiche-price">1 646 $ · <span class="down">−0,01 % sur 24 h</span> <span class="ytd-box down" title="Performance depuis le 1er janvier">YTD −44,5 %</span> · <span class="down">−1,90 % sur 5 jours</span></span></div>
+<div class="tags"><span class="chip">Crypto</span><span class="chip hot">Spéculatif</span></div>
+<div class="today"><span class="label">Aujourd’hui</span><p><strong>Aucun niveau à moins de 2 % : S1 (1 539 $) à −6,5 %, R1 (1 749 $) à +6,2 %.</strong> Le jeton WLFI, lié à la famille Trump, a perdu plus de 50 % samedi après des ventes massives sur Binance ; la trésorerie du projet avait vendu ≈ 20 M$ d’ether vendredi pour soutenir un prêt adossé à ses propres jetons. L’ether perd 5,2 % sur la semaine selon The Sunday Crypto Desk.</p></div>
+<dl class="metrics"><div><dt>ETF US (16-27/11)</dt><dd>−592,7 M$ en 9 séances</dd></div><div><dt>Écart MM200</dt><dd>−21,6 %</dd></div><div><dt>BitMine</dt><dd>6,09 M ETH (≈ 5 % de l’offre)</dd></div><div><dt>Position 1 an</dt><dd>7 %</dd></div><div><dt>Tendance</dt><dd>Baissière, sous MM50 et MM200</dd></div></dl>
+<div class="range"><span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 7 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 30.6%; transform: translateX(-100%)">MM200</span><span class="range-ma" style="left: 30.6%"></span>
+<span class="range-ma-label" style="left: 31.4%; transform: translateX(0)">MM50</span><span class="range-ma" style="left: 31.4%"></span>
+<span class="range-tick sup" style="left: 0.1%"></span><span class="range-tag sup" style="left: 0.1%">S2</span>
+<span class="range-tick sup" style="left: 1.6%"></span><span class="range-tag sup row2" style="left: 1.6%">S1</span>
+<span class="range-tick res" style="left: 12.5%"></span><span class="range-tag res" style="left: 12.5%">R1</span>
+<span class="range-tick res" style="left: 16.8%"></span><span class="range-tag res row2" style="left: 16.8%">R2</span>
+<span class="range-mark" style="left: 7.2%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 1 507</span><span>Plus haut 1 an 3 447</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM50</span><span>2 117</span><span>+28,6 %</span></li>
+<li class="ma"><span>MM200</span><span>2 100</span><span>+27,6 %</span></li>
+<li class="res"><span>R2</span><span>1 833</span><span>+11,4 %</span></li>
+<li class="res"><span>R1</span><span>1 749</span><span>+6,3 %</span></li>
+<li class="now"><span>Cours</span><span>1 646</span><span></span></li>
+<li class="sup"><span>S1</span><span>1 539</span><span>−6,5 %</span></li>
+<li class="sup"><span>S2</span><span>1 509</span><span>−8,3 %</span></li>
+</ol></div>
+<p>Pas de fondamentaux classiques : flux et régulation priment. L’ether amplifie les mouvements du bitcoin et recule de 45 % depuis janvier. Les ETF ether américains enchaînent neuf séances de sorties (592,7 M$, dont ≈ 484 M$ pour l’ETHA de BlackRock, selon Farside) et approchent leur plus longue série de semaines négatives. Le premier détenteur coté, BitMine, a mis en staking ≈ 5,2 M de ses 6,09 M d’ETH. La prochaine mise à niveau du réseau, Glamsterdam, doit augmenter le débit, au prix de frais et donc de destructions d’ETH plus faibles.</p>
+<div class="scenarios"><div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">1 749 $ (+6,2 %)</span><p class="note">R1 à 1 749 $, puis R2 à 1 833 $ (+11,4 %), si le bitcoin reprend 62 400 $ et que les ETF cessent de vendre.</p></div><div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">1 539 $ (−6,5 %)</span><p class="note">S1 à 1 539 $, puis S2 à 1 509 $ (−8,3 %), au niveau du plus bas annuel, en cas de nouvelle vague de liquidations.</p></div><div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas de consensus d’objectif fiable pour une crypto.</p></div></div>
+<p class="src">Sources : <a href="https://en.coin-turk.com/ethereum-falls-45yuzde-in-2026-etf-outflows-hit-592-7-million-in-november/">CoinTurk (Farside)</a> · <a href="https://cryptobriefing.com/ethereum-etfs-523-million-outflows-eight-days/">Crypto Briefing</a> · <a href="https://www.theblock.co/news/defi/2026-11-28-wlfi-plunges-to-record-low-as-trump-backed-project-props-up-loan-on-protocol-co-founded-by-its-cto-447602">The Block</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="sec-head"><span class="label">Agenda</span><h2>Ce qui arrive</h2></div>
+  <span class="label">Cette semaine</span>
+  <div class="agenda">
+    <div class="ag-row"><div class="ag-date">Lun. 30 nov.</div><div><strong>Première séance après S&amp;P et le vote espagnol.</strong> PMI officiels chinois (2 h 30) ; inflation préliminaire allemande (14 h) ; réaction de l’OAT, de BNP Paribas, de Société Générale et des banques espagnoles ; sortie de Strategy des indices MSCI à la clôture ; expiration du Brent de janvier ; dernier jour avec droit à l’acompte LVMH de 5,50 €.</div></div>
+    <div class="ag-row"><div class="ag-date">Mar. 1er déc.</div><div><strong>Inflation de la zone euro et Jensen Huang à huis clos.</strong> Estimation rapide de l’inflation de novembre (BCE) ; ISM manufacturier et offres d’emploi JOLTS ; PMI privé chinois ; audition de Jensen Huang devant trois commissions de la Chambre ; résultats de Marvell ; détachement de l’acompte LVMH.</div></div>
+    <div class="ag-row"><div class="ag-date">Mer. 2 déc.</div><div><strong>Emploi privé ADP et logiciels.</strong> Premier indice du marché du travail américain ; résultats de Salesforce et Snowflake, d’Inditex ; journée joaillerie de Kering ; le directeur juridique de Nvidia devant la Chambre.</div></div>
+    <div class="ag-row"><div class="ag-date">Jeu. 3 déc.</div><div><strong>Jensen Huang devant le Sénat, en public, à 16 h.</strong> ISM des services et inscriptions au chômage ; Kroger et Dollar General ; Derichebourg à Paris.</div></div>
+    <div class="ag-row"><div class="ag-date">Ven. 4 déc.</div><div><strong>Emploi américain de novembre (14 h 30).</strong> 80 000 à 100 000 créations attendues, chômage à 4,1 % : dernier grand indicateur avant la Fed ; confiance du Michigan ; expiration hebdomadaire des options sur Deribit ; début de la vérification du vote espagnol de l’étranger (jusqu’au 7).</div></div>
+  </div>
+  <span class="label">Rendez-vous clés à venir</span>
+  <div class="agenda">
+    <div class="ag-row"><div class="ag-date">9 déc. <span class="countdown">J-10</span></div><div>Décision de la Fed (hausse de 25 pb quasi intégrée ; le message sur janvier comptera autant) et vote du Sénat français sur le budget 2027.</div></div>
+    <div class="ag-row"><div class="ag-date">14-15 déc. <span class="countdown">J-15</span></div><div>G20 de Miami : Rob Jetten doit plaider contre le MATCH Act auprès de Donald Trump (ASML) ; négociations sur la loi de défense américaine (NDAA) attendues à la même période.</div></div>
+    <div class="ag-row"><div class="ag-date">17 déc. <span class="countdown">J-18</span></div><div>BCE (hausse de 25 pb largement anticipée ; BNP Paribas, Société Générale) et Conseil européen des 17 et 18 décembre sur le budget 2028-2034 et le prêt de 45 Md€ à l’Ukraine.</div></div>
+  </div>
+  <p class="src">Sources : <a href="https://www.financialmarkets.com/article/the-fed-went-quiet-jensen-huang-goes-to-washington">FinancialMarkets.com</a> · <a href="https://www.boursorama.com/bourse/actualites/agenda-france-international-semaine-du-30-novembre-9aa9776e87a5fcaa12d695ed03660228">Boursorama</a> · <a href="https://www.abcbourse.com/marches/agenda-du-30-novembre-au-4-decembre-l-inflation-europeenne-et-l-emploi-us-en-li_706791">ABC Bourse</a> · <a href="https://www.boursedirect.fr/fr/actualites/categorie/analyse-de-la-tendance-des-marches/agenda-macro-zonebourse-semaine-du-30-au-4-decembre-2026-zone-bourse-ae6b502fd1ee96b843351b6e1ced77b23c4ab53e">Bourse Direct (Zonebourse)</a> · <a href="https://thestandard.com.hk/finance/article/349946/Week-Ahead-US-labor-data-Jensen-Huang-to-face-Congress-HK-retail-sales">The Standard</a> · <a href="https://3news.com/news/world/spain-election-results">3News (AP)</a></p>
+</section>
+
+<footer>
+  <p><strong>Méthode.</strong> Synthèse rédigée à partir de sources liées dans chaque dossier. Cours et niveaux techniques : Yahoo Finance. Fondamentaux rafraîchis ce dimanche : consensus FactSet publié par Boursorama (29 novembre), Zonebourse, FactSet, sociétés ; moyennes historiques de PER et ratios d’endettement repris de l’édition précédente. Les chiffres marqués « ≈ » ou « n.d. » ne sont pas confirmés.</p>
+  <p>Contenu informatif : faits, niveaux et impacts probables, sans recommandation d’achat ou de vente. <a href="../index.html">Toutes les éditions</a></p>
+</footer>
+
+</div>
