@@ -1,0 +1,29 @@
+{
+ "skill": "c088a724.d026197c",
+ "harness": "1.1",
+ "name": "Soir des Marchés",
+ "prompt": "Un récap des meilleures news de mon journal de veille financière et géopolitique, à partir de https://tsunami667.github.io/soir-des-marches/ en prenant chaque jour la dernière édition disponible. Couleurs sombres et sobres (gris orage, forêt de nuit, sable bronze). Pas besoin d'actualiser chaque heure : l'édition se met à jour chaque soir entre 22h30 et 22h50.",
+ "look": {
+  "level": 2,
+  "style": "Closing board",
+  "idea": "Les 5 points clés du soir et la clôture",
+  "hero": "Les 5 points de l’essentiel, menés par leur numéro sur un signe bronze; tableau des indices en haut",
+  "archetype": "headline",
+  "palette": "anthracite, sable, bronze, vert et rouge doux",
+  "type": "default"
+ },
+ "hosts": [
+  "tsunami667.github.io"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "asked",
+   "words": "l'édition se met à jour chaque soir entre 22h30 et 22h50",
+   "minutes": 60
+  }
+ ]
+}
