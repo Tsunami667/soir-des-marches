@@ -76,13 +76,17 @@ widget = {
     if (f === "small") { const h = H - 68, word = Math.max(...list.map(p => Math.max(...p.title.split(" ").map(x => x.length)))), size = fit(longest, w, h, [17, 15, 13].filter(z => word * z * 0.62 < w * 0.92 || z === 13));
       return VStack(headed, List({ id: "points", spacing: 0 }, Header({ height: 32 }, second(day, 15, LEFT)), list.map(p => title(p, size, room(h, size), { height: h, frameAlign: "bottomLeading" })))); }
     const tw = w - 44;
-    if (f === "medium") { const per = list.some(p => need(p.title.length, tw, 15) > 2) ? 1 : 2;
-      return ZStack({ ...headed, align: "topTrailing" }, List({ id: "points", spacing: 0 }, Header({ height: 32, padding: { trailing: 32 } }, t("Marchés · " + day, 15, "semibold", { minScale: 0.8, ...LEFT })),
-        list.map(p => Link(go(p), HStack({ spacing: 12, height: (H - 68) / per, maxWidth: "infinity" }, num(p), title(p, 15, per > 1 ? 2 : 4))))), again); }
     // The closing board: each index, its day move in green or red with its sign.
     const cell = (b, cw) => VStack({ align: "leading", spacing: 2, width: cw }, second(b.name, 13), t(b.move || "n.d.", 15, "semibold", { color: MOVE[b.dir], minScale: 0.8 }));
     const board = (items, bw) => { const cw = (bw - 24 - 16) / 3;
       return HStack({ spacing: 8, width: bw, padding: 12, background: well, cornerRadius: "concentric" }, items.map(b => cell(b, cw))); };
+    // Medium: 2 points a page. With an odd count the last page gets the closing of the indices beside the last point, so no point comes twice.
+    if (f === "medium") { const per = list.some(p => need(p.title.length, tw, 15) > 2) ? 1 : 2, rh = (H - 68) / per;
+      const shown = Object.values(s.board || {}).filter(Boolean), odd = per === 2 && list.length % 2 === 1;
+      const close = odd ? Link(s.url, shown.length ? HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("chart-line-up", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), HStack({ spacing: 14, maxWidth: "infinity" }, shown.slice(0, 2).map(b => HStack({ spacing: 6 }, second(b.name.split(" ")[0], 15), t(b.move || "n.d.", 15, "semibold", { color: MOVE[b.dir] }))), Spacer({ minLength: 0 })))
+        : HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("newspaper", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), t("Lire l’édition complète", 15, "semibold", LEFT))) : null;
+      return ZStack({ ...headed, align: "topTrailing" }, List({ id: "points", spacing: 0 }, Header({ height: 32, padding: { trailing: 32 } }, t("Marchés · " + day, 15, "semibold", { minScale: 0.8, ...LEFT })),
+        list.map(p => Link(go(p), HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, num(p), title(p, 15, per > 1 ? 2 : 4)))), close), again); }
     const wide = f === "extraWide", xl = f === "extraLarge" || wide, cw = wide ? (w - 32) / 2 : w;
     const shown = Object.values(s.board || {}).filter(Boolean), bh = shown.length ? 60 : 0;
     const rowH = xl ? 63 : 39, free = (wide ? H - 40 : H - 40 - bh - (bh ? 12 : 0)) - 32, n = Math.max(1, Math.min(list.length, Math.floor(free / (rowH + 8)))), rh = free / n;
