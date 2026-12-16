@@ -26,7 +26,7 @@ const MOVE = { up: "#8FD19B", down: "#F2948A", flat: "#ECE7DEB3" };
 const LEFT = { textAlign: "leading", maxWidth: "infinity", frameAlign: "leading" };
 const need = (n, w, s) => Math.ceil(n * s * 0.52 / (w * 0.88)), room = (h, s) => Math.floor((h + 3) / (s * 1.2 + 3));
 const fit = (n, w, h, sizes, strict) => sizes.find(s => need(n, w, s) <= room(h, s)) || (strict ? 0 : sizes[sizes.length - 1]);
-const BOARD = { cac: "CAC 40", spx: "S&P 500", ndx: "Nasdaq 100" };
+const BOARD = { cac: "CAC 40", spx: "S&P 500", ndx: "Nasdaq 100" }, RAW = { gold: "Or", brent: "Brent" };
 
 const clean = s => String(s || "").replace(/<[^>]+>/g, "").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;|&rsquo;/g, "’")
   .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16))).replace(/\s+/g, " ").trim();
@@ -54,9 +54,10 @@ widget = {
     const html = await e.text(), key = (/<section id="essentiel">([\s\S]*?)<\/section>/.exec(html) || [])[1] || "";
     const points = [...key.matchAll(/<li>\s*<strong>([\s\S]*?)<\/strong>([\s\S]*?)<\/li>/g)].map((m, i) => ({ id: i + 1, title: clean(m[1]).replace(/\.$/, ""), meta: metaOf(clean(m[2])) })).filter(p => p.title).slice(0, 8);
     if (!points.length) throw new Error("No key points in the edition");
-    const board = [...html.matchAll(/<tr><td>([^<]+)<\/td><td class="num">([^<]*)<\/td><td class="num (up|down|flat)">([^<]*)<\/td>/g)].map(m => ({ name: clean(m[1]), close: clean(m[2]), move: clean(m[4]), dir: m[3] })).filter(b => Object.values(BOARD).includes(b.name));
+    const board = [...html.matchAll(/<tr><td>([^<]+)<\/td><td class="num">([^<]*)<\/td><td class="num (up|down|flat)">([^<]*)<\/td>/g)].map(m => ({ name: clean(m[1]), close: clean(m[2]), move: clean(m[4]), dir: m[3] })).filter(b => Object.values(BOARD).includes(b.name) || Object.values(RAW).includes(b.name));
     ctx.state.edition = link[2]; ctx.state.url = url; ctx.state.points = points;
     ctx.state.board = Object.fromEntries(Object.entries(BOARD).map(([k, n]) => [k, board.find(b => b.name === n) || null]));
+    ctx.state.raw = Object.fromEntries(Object.entries(RAW).map(([k, n]) => [k, board.find(b => b.name === n) || null]));
     ctx.state.lede = clean((/<p class="lede">([\s\S]*?)<\/p>/.exec(html) || [])[1]);
   },
   leftOut: { small: ["refresh"] },
@@ -82,8 +83,8 @@ widget = {
       return HStack({ spacing: 8, width: bw, padding: 12, background: well, cornerRadius: "concentric" }, items.map(b => cell(b, cw))); };
     // Medium: 2 points a page. With an odd count the last page gets the closing of the indices beside the last point, so no point comes twice.
     if (f === "medium") { const per = list.some(p => need(p.title.length, tw, 15) > 2) ? 1 : 2, rh = (H - 68) / per;
-      const shown = Object.values(s.board || {}).filter(Boolean), odd = per === 2 && list.length % 2 === 1;
-      const close = odd ? Link(s.url, shown.length ? HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("chart-line-up", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), HStack({ spacing: 14, maxWidth: "infinity" }, shown.slice(0, 2).map(b => HStack({ spacing: 6 }, second(b.name.split(" ")[0], 15), t(b.move || "n.d.", 15, "semibold", { color: MOVE[b.dir] }))), Spacer({ minLength: 0 })))
+      const shown = Object.values(s.raw || {}).filter(Boolean), odd = per === 2 && list.length % 2 === 1;
+      const close = odd ? Link(s.url, shown.length ? HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("coins", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), HStack({ spacing: 14, maxWidth: "infinity" }, shown.slice(0, 2).map(b => HStack({ spacing: 6 }, second(b.name, 15), t(b.move || "n.d.", 15, "semibold", { color: MOVE[b.dir] }))), Spacer({ minLength: 0 })))
         : HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("newspaper", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), t("Lire l’édition complète", 15, "semibold", LEFT))) : null;
       return ZStack({ ...headed, align: "topTrailing" }, List({ id: "points", spacing: 0 }, Header({ height: 32, padding: { trailing: 32 } }, t("Marchés · " + day, 15, "semibold", { minScale: 0.8, ...LEFT })),
         list.map(p => Link(go(p), HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, num(p), title(p, 15, per > 1 ? 2 : 4)))), close), again); }
