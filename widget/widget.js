@@ -82,16 +82,19 @@ widget = {
     const board = (items, bw) => { const cw = (bw - 24 - 16) / 3;
       return HStack({ spacing: 8, width: bw, padding: 12, background: well, cornerRadius: "concentric" }, items.map(b => cell(b, cw))); };
     // Medium: 2 points a page. With an odd count the last page gets the closing of the indices beside the last point, so no point comes twice.
-    if (f === "medium") { const per = list.some(p => need(p.title.length, tw, 15) > 2) ? 1 : 2, rh = (H - 68) / per;
+    if (f === "medium") { // 2 points a page at 15; if a title needs 3 lines there, all go to 13; only past that, 1 a page.
+      const fits = z => list.every(p => need(p.title.length, tw, z) <= 2), ms = fits(15) ? 15 : fits(13) ? 13 : 15, per = fits(ms) ? 2 : 1, rh = (H - 68) / per;
       const shown = Object.values(s.raw || {}).filter(Boolean), odd = per === 2 && list.length % 2 === 1;
-      const close = odd ? Link(s.url, shown.length ? HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("coins", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), HStack({ spacing: 14, maxWidth: "infinity" }, shown.slice(0, 2).map(b => HStack({ spacing: 6 }, second(b.name, 15), t(b.move || "n.d.", 15, "semibold", { color: MOVE[b.dir] }))), Spacer({ minLength: 0 })))
-        : HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("newspaper", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), t("Lire l’édition complète", 15, "semibold", LEFT))) : null;
+      const close = odd ? Link(s.url, shown.length ? HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("coins", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), HStack({ spacing: 14, maxWidth: "infinity" }, shown.slice(0, 2).map(b => HStack({ spacing: 6 }, second(b.name, ms), t(b.move || "n.d.", ms, "semibold", { color: MOVE[b.dir] }))), Spacer({ minLength: 0 })))
+        : HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, tile("newspaper", { font: 17, width: 32, height: 32, background: well, cornerRadius: 8 }), t("Lire l’édition complète", ms, "semibold", LEFT))) : null;
       return ZStack({ ...headed, align: "topTrailing" }, List({ id: "points", spacing: 0 }, Header({ height: 32, padding: { trailing: 32 } }, t("Marchés · " + day, 15, "semibold", { minScale: 0.8, ...LEFT })),
-        list.map(p => Link(go(p), HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, num(p), title(p, 15, per > 1 ? 2 : 4)))), close), again); }
+        list.map(p => Link(go(p), HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, num(p), title(p, ms, per > 1 ? 2 : 4)))), close), again); }
     const wide = f === "extraWide", xl = f === "extraLarge" || wide, cw = wide ? (w - 32) / 2 : w;
     const shown = Object.values(s.board || {}).filter(Boolean), bh = shown.length ? 60 : 0;
     const rowH = xl ? 63 : 39, free = (wide ? H - 40 : H - 40 - bh - (bh ? 12 : 0)) - 32, n = Math.max(1, Math.min(list.length, Math.floor(free / (rowH + 8)))), rh = free / n;
-    const row = p => Link(go(p), HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, num(p), VStack({ align: "leading", spacing: 6, maxWidth: "infinity" }, title(p, 15, 2), xl && p.meta && p.meta.length * 9.2 < cw - 44 ? second(p.meta, 15) : null)));
+    // Titles at 15 on 2 lines; if one needs 3 there, all go to 13.
+    const ls = list.every(p => need(p.title.length, cw - 44, 15) <= 2) ? 15 : 13;
+    const row = p => Link(go(p), HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, num(p), VStack({ align: "leading", spacing: 6, maxWidth: "infinity" }, title(p, ls, 2), xl && p.meta && p.meta.length * ls * 0.62 < cw - 44 ? second(p.meta, ls) : null)));
     const points = ZStack({ align: "topTrailing", width: wide ? cw : undefined }, List({ id: "points", spacing: 0 }, Header({ height: 32, padding: { trailing: 32 } }, t("L’essentiel · " + day, 17, "semibold", { minScale: 0.8, ...LEFT })), list.map(row)), again);
     if (wide) return HStack({ ...base, align: "top", spacing: 32, padding: { horizontal: 4, top: 4, bottom: 4 } },
       VStack({ align: "leading", spacing: 16, width: cw, maxHeight: "infinity" }, shown.length ? board(shown, cw) : null, t(s.lede, fit(s.lede.length, cw, H - 40 - bh - 16, [15, 13]), "regular", { lineLimit: 12, ...LEFT }), Spacer({ minLength: 0 })), points);
