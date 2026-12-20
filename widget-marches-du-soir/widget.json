@@ -1,0 +1,28 @@
+{
+ "skill": "73165ebf.eb76a916",
+ "harness": "1.1",
+ "name": "Marchés du soir",
+ "prompt": "Un autre widget en 2x2 pour mon écran d'accueil : un résumé de mon Soir des Marchés (https://tsunami667.github.io/soir-des-marches/, dernière édition du soir), même style sombre et sobre que mon agenda : anthracite, sable, bronze. Tout en petit sur le 2x2 : S&P 500, Nasdaq, CAC 40, LVMH, ASML, dans cet ordre.",
+ "look": {
+  "level": 3,
+  "style": "Ticker tape",
+  "idea": "Comment ont clôturé le CAC 40, le S&P 500 et le Nasdaq",
+  "hero": "La variation du jour du CAC 40, en vert ou rouge doux",
+  "archetype": "number",
+  "palette": "anthracite, sable, bronze, vert et rouge doux",
+  "type": "default"
+ },
+ "hosts": [
+  "tsunami667.github.io"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  }
+ ]
+}
