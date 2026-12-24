@@ -1,0 +1,913 @@
+<title>Le Soir des Marchés</title>
+<meta name="claude:search" content="Journal financier du soir en français : synthèse quotidienne des marchés actions, taux, matières premières et cryptos, dossiers d’actualité, brèves, fiches de valeurs avec niveaux techniques et agenda. Mise en page de quotidien économique, tableaux de cours et barres de fourchette annuelle.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --muted: #5a6876;
+  --line: #d5dce3;
+  --accent: #0d5c63;
+  --accent-soft: #dcecee;
+  --up: #12784a;
+  --down: #b3261e;
+  --warn-bg: #fff4e0;
+  --warn-ink: #7a4a00;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #161f27; --ink: #e4eaef; --muted: #93a1ad; --line: #2a3742;
+    --accent: #5fb7bd; --accent-soft: #1b3236; --up: #4cc38a; --down: #ff7b72;
+    --warn-bg: #2e2412; --warn-ink: #f2c46d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #161f27; --ink: #e4eaef; --muted: #93a1ad; --line: #2a3742;
+  --accent: #5fb7bd; --accent-soft: #1b3236; --up: #4cc38a; --down: #ff7b72;
+  --warn-bg: #2e2412; --warn-ink: #f2c46d; color-scheme: dark;
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.45rem; font-weight: 700; }
+h3 { font-size: 1.18rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+header { display: grid; gap: 10px; border-bottom: 3px solid var(--ink); padding-bottom: 18px; }
+.mast-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-data); font-size: 0.8rem; color: var(--muted); }
+.lede { font-size: 1.05rem; color: var(--muted); max-width: 62ch; }
+.alert { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px; }
+.alert strong { font-family: var(--font-display); }
+section { display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 4px; }
+.essentiel { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+.essentiel li::marker { color: var(--accent); font-weight: 700; }
+.board { display: grid; gap: 22px; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+caption { text-align: left; padding-bottom: 6px; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+thead th { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+td.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+th.ytd, td.ytd { padding-left: 4px; }
+.ytd-box { display: inline-block; font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 0.76rem; padding: 1px 6px; border-radius: 6px; border: 1px solid currentColor; }
+.note { font-size: 0.82rem; color: var(--muted); }
+.dossier { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; }
+.dossier .kicker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.chip.hot { background: var(--warn-bg); color: var(--warn-ink); }
+.block { display: grid; gap: 4px; }
+.impact { border-left: 3px solid var(--accent); padding-left: 14px; display: grid; gap: 6px; }
+.impact ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.breves { display: grid; gap: 22px; }
+.breves ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.sectors > div { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.sectors ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.fiches { display: grid; gap: 18px; }
+.fiche { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 16px; }
+.fiche-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
+.fiche-price { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.today { display: grid; gap: 4px; border-left: 3px solid var(--accent); padding-left: 14px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 16px; margin: 0; }
+.metrics > div { min-width: 0; display: grid; gap: 2px; }
+.metrics dt { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.metrics dd { margin: 0; font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.range { display: grid; gap: 10px; }
+.range-bar { position: relative; height: 72px; margin-inline: 14px; }
+.range-track { position: absolute; left: 0; right: 0; top: 22px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--down), var(--line) 50%, var(--up)); opacity: 0.85; }
+.range-mark { position: absolute; top: 15px; width: 5px; height: 22px; margin-left: -2.5px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+.range-ma { position: absolute; top: 20px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); }
+.range-ma-label { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--font-data); font-size: 0.68rem; color: var(--ink); white-space: nowrap; }
+.range-tick { position: absolute; top: 33px; width: 2px; height: 8px; margin-left: -1px; }
+.range-tag { position: absolute; top: 42px; transform: translateX(-50%); font-family: var(--font-data); font-size: 0.68rem; font-weight: 500; white-space: nowrap; }
+.range-tag.row2 { top: 56px; }
+.range-tick.sup { background: var(--up); }
+.range-tick.res { background: var(--down); }
+.range-tag.sup { color: var(--up); }
+.range-tag.res { color: var(--down); }
+.range-ends { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-data); font-size: 0.78rem; color: var(--muted); }
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.ladder li { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 12px; padding: 4px 8px; border-bottom: 1px dashed var(--line); }
+.ladder li > span:first-child { font-family: var(--font-display); font-weight: 700; font-size: 0.74rem; letter-spacing: 0.04em; align-self: center; }
+.ladder li > span:last-child { text-align: right; color: var(--muted); }
+.ladder .res > span:first-child { color: var(--down); }
+.ladder .sup > span:first-child { color: var(--up); }
+.ladder .ma > span:first-child { color: var(--muted); }
+.ladder .now { background: var(--accent-soft); border-radius: 6px; border-bottom-color: transparent; font-weight: 500; }
+.ladder .now > span:first-child { color: var(--accent); }
+.scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.scenario { min-width: 0; border-radius: 10px; padding: 12px 14px; background: var(--bg); display: grid; gap: 4px; }
+.scenario .target { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 1rem; }
+.agenda { display: grid; gap: 0; }
+.agenda + .label { margin-top: 10px; }
+.ag-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ag-row > div { min-width: 0; }
+.ag-date { font-family: var(--font-data); font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+.countdown { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted); }
+@media (max-width: 520px) { .ag-row { grid-template-columns: 1fr; } }
+footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+html { scroll-padding-top: 64px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 10px; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { color: var(--accent); }
+.fiche-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.fiche-nav a { font-family: var(--font-data); font-size: 0.78rem; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; }
+.fiche-nav a:hover, .fiche-nav a:focus-visible { border-color: var(--accent); color: var(--accent); }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="label">Édition du soir</span>
+  <h1>Le Soir des Marchés</h1>
+  <div class="mast-meta">
+    <span>Jeudi 24 décembre 2026</span>
+    <span>Clôtures du jour (séances écourtées) · cryptos relevées vers 22 h 30</span>
+    <span>Lecture ≈ 13 min</span>
+  </div>
+  <p class="lede">Pékin confirme la trêve commerciale prolongée jusqu’au 10 juillet 2027 et Wall Street ouvre le « rallye de Noël » : le S&amp;P 500 repasse au-dessus de ses moyennes de 50 et 200 jours, le CAC 40 signe une sixième hausse. Mais Donald Trump a jusqu’au 1er janvier pour trancher sur la loi anti-puces, et l’Iran affirme que 11 pétroliers ont touché des mines en deux jours.</p>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <a href="#essentiel">L'essentiel</a>
+  <a href="#chiffres">Chiffres</a>
+  <a href="#dossiers">Dossiers</a>
+  <a href="#breves">Brèves</a>
+  <a href="#secteurs">Secteurs</a>
+  <a href="#watchlist">Watchlist</a>
+  <a href="#agenda">Agenda</a>
+</nav>
+
+<section id="essentiel">
+  <div class="sec-head">
+    <span class="label">En bref</span>
+    <h2>L'essentiel en cinq points</h2>
+  </div>
+  <ol class="essentiel">
+    <li><strong>Pékin confirme la trêve, la loi puces reste la menace.</strong> Le ministère chinois du Commerce valide la prolongation jusqu’au 10 juillet 2027, sans un mot sur les terres rares. Selon Reuters, Pékin étudie une interdiction d’exportation qui pourrait viser les machines à puces étrangères contenant des terres rares chinoises, si la loi américaine entre en vigueur. Trump a jusqu’au 1er janvier pour la signer ou y opposer son veto.</li>
+    <li><strong>Wall Street : le « rallye de Noël » démarre bien.</strong> En séance écourtée, le S&amp;P 500 gagne 0,71 % à 7 431 points, le Dow 0,86 % à 50 539, le Nasdaq 0,63 %. Les onze secteurs montent, sauf les semi-conducteurs (SOX −0,9 %). Le VIX tombe à 14,82.</li>
+    <li><strong>Paris : sixième hausse d’affilée.</strong> Le CAC 40 prend 0,32 % à 8 382 points dans des volumes très faibles. Renault (+2,1 %) et Stellantis (+1,45 %) mènent ; à Londres, Imperial Brands (+4,9 %) est prêt à recommander l’offre de 40 £ par action d’Altria et Japan Tobacco.</li>
+    <li><strong>Ormuz : l’Iran revendique 11 pétroliers touchés par des mines.</strong> L’armée iranienne affirme que quatre navires de plus ont pris feu dans la nuit, ce qui n’est pas vérifié de façon indépendante. Le Brent de février ne recule que de ≈ 0,2 % à 88,25 $ : le marché s’en tient au « aucun plan immédiat » de Trump.</li>
+    <li><strong>Bitcoin : pointe à 49 756 $ avant l’échéance de Noël.</strong> Les ETF américains repassent en entrées nettes (+19,8 M$ mercredi) ; ≈ 9,5 Md$ d’options bitcoin expirent vendredi à 9 h (heure de Paris) chez Deribit, avec une « douleur maximale » vers 60 000 $. Le bitcoin cote ≈ 48 400 $ vers 22 h 30.</li>
+  </ol>
+</section>
+
+<section id="chiffres">
+  <div class="sec-head">
+    <span class="label">Tableau de bord</span>
+    <h2>Les chiffres de la clôture</h2>
+    <p class="note">Clôtures du jeudi 24 décembre (Yahoo Finance), séances écourtées : Paris a fermé à 14 h 05, Wall Street à 19 h (heure de Paris) ; Francfort, Zurich et Milan étaient fermées. Cryptos : bougie quotidienne en cours, relevée vers 22 h 30. « ≈ » signale un chiffre non confirmé, « n.d. » un chiffre indisponible.</p>
+  </div>
+  <div class="board">
+    <div class="tbl-wrap">
+      <table>
+        <caption class="label">Indices actions</caption>
+        <thead><tr><th>Indice</th><th>Clôture</th><th>Jour</th><th>5 séances</th><th class="ytd" title="Performance depuis le 1er janvier">YTD</th></tr></thead>
+        <tbody>
+          <tr><td>CAC 40</td><td class="num">8 382</td><td class="num up">+0,32 %</td><td class="num up">+3,81 %</td><td class="ytd"><span class="ytd-box up">+2,9 %</span></td></tr>
+<tr><td>SBF 120</td><td class="num">n.d.</td><td class="num up">+0,34 %</td><td class="num flat">n.d.</td><td class="ytd">n.d.</td></tr>
+<tr><td>DAX (fermé, clôture du 23/12)</td><td class="num">26 306</td><td class="num up">+1,41 %</td><td class="num up">+5,97 %</td><td class="ytd"><span class="ytd-box up">+7,4 %</span></td></tr>
+<tr><td>Euro Stoxx 50</td><td class="num">6 257</td><td class="num up">+0,25 %</td><td class="num up">+3,40 %</td><td class="ytd"><span class="ytd-box up">+8,0 %</span></td></tr>
+<tr><td>S&amp;P 500</td><td class="num">7 431</td><td class="num up">+0,71 %</td><td class="num up">+3,26 %</td><td class="ytd"><span class="ytd-box up">+8,6 %</span></td></tr>
+<tr><td>Nasdaq Composite</td><td class="num">25 187</td><td class="num up">+0,63 %</td><td class="num up">+3,14 %</td><td class="ytd"><span class="ytd-box up">+8,4 %</span></td></tr>
+<tr><td>Nasdaq 100</td><td class="num">28 004</td><td class="num up">+0,50 %</td><td class="num up">+2,18 %</td><td class="ytd"><span class="ytd-box up">+10,9 %</span></td></tr>
+<tr><td>Dow Jones</td><td class="num">50 539</td><td class="num up">+0,86 %</td><td class="num up">+3,20 %</td><td class="ytd"><span class="ytd-box up">+5,2 %</span></td></tr>
+<tr><td>VIX</td><td class="num">14,82</td><td class="num down">−5,48 %</td><td class="num down">−27,28 %</td><td class="ytd"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">SBF 120 : variation affichée par BFM Bourse, niveau non trouvé. Le Stoxx 600 gagne 0,19 % (sixième hausse, +2,27 % sur la semaine, +11,2 % depuis janvier) selon Reuters.</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption class="label">Taux souverains 10 ans</caption>
+        <thead><tr><th>Emprunt</th><th>Rendement</th><th>Jour</th><th>5 séances</th></tr></thead>
+        <tbody>
+          <tr><td>US Treasury</td><td class="num">5,03 %</td><td class="num flat">≈ 0 pb</td><td class="num up">≈ +6 pb</td></tr>
+<tr><td>OAT France</td><td class="num">≈ 4,70 %</td><td class="num flat">n.d.</td><td class="num flat">n.d.</td></tr>
+<tr><td>Bund Allemagne</td><td class="num">3,26 %</td><td class="num flat">≈ 0 pb</td><td class="num flat">n.d.</td></tr>
+<tr><td>Écart OAT-Bund</td><td class="num">≈ 144 pb</td><td class="num flat">n.d.</td><td class="num flat">n.d.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">US 10 ans : Yahoo (^TNX), 5,02 % selon Reuters. Bund : « quasiment inchangé » à 3,26 % selon <a href="https://www.boursorama.com/bourse/actualites/l-europe-enchaine-une-sixieme-seance-dans-le-vert-avant-noel-b856fdaf0fbbdffc87cfccaa5e3d404b">Boursorama (Reuters)</a>, le marché allemand étant fermé. Aucune clôture de l’OAT publiée ce jeudi : niveau du 23 décembre (4,70 %) repris, écart calculé (≈).</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption class="label">Matières premières et devises</caption>
+        <thead><tr><th>Actif</th><th>Niveau</th><th>Jour</th><th>5 séances</th></tr></thead>
+        <tbody>
+          <tr><td>Brent (février)</td><td class="num">88,22 $</td><td class="num down">≈ −0,2 %</td><td class="num flat">n.d.</td></tr>
+<tr><td>WTI</td><td class="num">80,93 $</td><td class="num down">−0,44 %</td><td class="num down">−0,71 %</td></tr>
+<tr><td>Or</td><td class="num">3 647 $</td><td class="num up">+0,78 %</td><td class="num down">−2,35 %</td></tr>
+<tr><td>Gaz TTF</td><td class="num">66,51 €</td><td class="num down">−5,12 %</td><td class="num down">−0,74 %</td></tr>
+<tr><td>EUR/USD</td><td class="num">1,0708</td><td class="num up">+0,04 %</td><td class="num up">+0,34 %</td></tr>
+<tr><td>Dollar index</td><td class="num">106,06</td><td class="num down">−0,29 %</td><td class="num up">+0,01 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Brent : Yahoo affiche −2,68 % en comparant à une clôture de 90,65 $ qui ne correspond pas à l’échéance de février ; BFM Bourse donne −0,2 % à 88,25 $ pour février, chiffre retenu (≈). Reuters cite 90,40 $ (−0,28 %) sur une autre échéance. Sur cinq séances, la variation Yahoo mélange deux contrats : n.d.</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption class="label">Cryptos</caption>
+        <thead><tr><th>Actif</th><th>Prix</th><th>24 h</th><th>5 jours</th><th>YTD</th></tr></thead>
+        <tbody>
+          <tr><td>Bitcoin (BTC)</td><td class="num">48 445 $</td><td class="num up">+3,08 %</td><td class="num up">+2,97 %</td><td class="num down">−44,6 %</td></tr>
+<tr><td>Ether (ETH)</td><td class="num">1 546 $</td><td class="num up">+1,42 %</td><td class="num down">−1,13 %</td><td class="num down">−47,9 %</td></tr>
+<tr><td>Solana (SOL)</td><td class="num">60,23 $</td><td class="num up">+1,83 %</td><td class="num down">−0,09 %</td><td class="num down">−51,6 %</td></tr>
+<tr><td>Tron (TRX)</td><td class="num">0,2861 $</td><td class="num up">+0,69 %</td><td class="num up">+1,05 %</td><td class="num up">+0,6 %</td></tr>
+<tr><td>Litecoin (LTC)</td><td class="num">42,35 $</td><td class="num up">+0,22 %</td><td class="num down">−3,53 %</td><td class="num down">−44,8 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">« 24 h » : bougie quotidienne en cours (depuis minuit UTC) comparée à la précédente (Yahoo Finance).</p>
+  </div>
+</section>
+
+<section id="dossiers">
+  <div class="sec-head">
+    <span class="label">Dossiers</span>
+    <h2>Les news qui comptent</h2>
+  </div>
+
+  <article class="dossier">
+    <div class="kicker"><span class="chip hot">Chine</span><span class="chip">Semi-conducteurs</span><span class="chip">Terres rares</span></div>
+    <h3>Pékin confirme la trêve, mais le compte à rebours de la loi anti-puces court jusqu’au 1er janvier</h3>
+    <div class="block"><span class="label">Les faits</span><p>Le ministère chinois du Commerce a confirmé jeudi la prolongation de six mois de la trêve commerciale, jusqu’au 10 juillet 2027, au lendemain de l’annonce de Scott Bessent et Jamieson Greer. Les deux pays « continueront de communiquer » par leur mécanisme de consultation et « travailleront ensemble » à la stabilité de leurs échanges ; le communiqué ne mentionne pas les terres rares. La veille, Reuters révélait, de deux sources, que Pékin étudie de nouvelles restrictions à l’exportation de terres rares, jusqu’à une interdiction pure et simple, et envisage de les étendre aux équipements de fabrication de puces produits à l’étranger qui contiennent des terres rares chinoises. Aucune décision n’est prise. En face, l’Export Controls Modernization Act, voté 331-0 à la Chambre après un vote unanime du Sénat, est sur le bureau de Donald Trump depuis le 21 décembre. Il a jusqu’au 1er janvier pour agir ; sans décision, le texte deviendra loi sans sa signature, le Sénat tenant de brèves séances pour empêcher un « veto de poche ». Trump a dit au Wall Street Journal que la loi provoquerait probablement une guerre commerciale « à grande échelle ».</p></div>
+    <div class="block"><span class="label">Le contexte</span><p>Le volet MATCH Act de la loi presse les alliés, Pays-Bas et Japon en tête, d’aligner leurs contrôles sur les machines de lithographie DUV et leur maintenance, avec 150 jours (prolongeables de 90) pour le faire. Le Premier ministre néerlandais Rob Jetten parle d’une « très mauvaise loi », le ministre japonais Ryosei Akazawa d’une atteinte à la souveraineté des États sur leurs contrôles. La suspension chinoise des règles élargies sur les terres rares, elle, expire toujours le 10 janvier, selon TechTimes : la trêve prolongée ne la couvre pas explicitement. Les terres rares entrent dans les aimants des machines d’ASML et dans les revêtements des chambres de gravure. À Wall Street, les semi-conducteurs ont été le seul groupe en baisse (SOX −0,9 %) après leur rebond de mercredi ; Nvidia gagne quand même 0,72 %.</p></div>
+    <div class="impact">
+      <span class="label">Impact probable</span>
+      <ul>
+        <li>La semaine prochaine se jouera sur la décision de la Maison Blanche : un veto soulagerait ASML et les équipementiers ; une entrée en vigueur exposerait la trêve à une riposte chinoise sur les terres rares.</li>
+        <li>Un élargissement des contrôles chinois aux machines étrangères toucherait directement ASML, ASM International, BE Semiconductor, ainsi que l’automobile et la défense.</li>
+        <li>La trêve protège pour l’instant les droits de douane et les achats agricoles : soutien pour le luxe et l’automobile européens exposés à la Chine.</li>
+      </ul>
+    </div>
+    <p class="src">Sources : <a href="https://abcnews.com/US/wireStory/trump-administration-us-china-agreed-extend-trade-truce-139154848">ABC News (AP)</a> · <a href="https://finance.yahoo.com/energy/articles/exclusive-china-weighs-broader-rare-083943847.html">Yahoo Finance (Reuters)</a> · <a href="https://www.techtimes.com/articles/332976/20261224/china-weighs-rare-earth-curbs-reaching-foreign-made-chip-tools-over-us-bill.htm">TechTimes</a> · <a href="https://www.japantimes.co.jp/business/2026/12/24/tech/china-rare-earth-us-chip-bill/">The Japan Times</a> · <a href="https://chipdispatch.com/articles/china-weighs-rare-earth-export-ban-if-trump-signs-chip-bill">Chip Dispatch</a> · <a href="https://www.fxstreet.com/analysis/china-weighs-rare-earth-export-ban-as-trump-hesitates-on-chip-bill-202612231105">FXStreet</a></p>
+  </article>
+
+  <article class="dossier">
+    <div class="kicker"><span class="chip hot">Iran</span><span class="chip">Pétrole</span><span class="chip">Transport maritime</span></div>
+    <h3>Ormuz : l’Iran revendique 11 pétroliers touchés par des mines, le brut reste calme</h3>
+    <div class="block"><span class="label">Les faits</span><p>L’armée iranienne, citée par les agences ISNA, Tasnim et SNN, affirme que quatre pétroliers de plus ont pris feu après avoir heurté des mines dans l’est du détroit d’Ormuz entre mercredi 22 h (heure locale) et jeudi matin, ce qui porterait à 11 le nombre de navires touchés en deux jours. Elle n’a donné ni le nom des navires ni de bilan, et les accuse d’avoir coupé leurs transpondeurs et pénétré dans des « zones interdites ». Les Gardiens de la révolution disent aussi avoir abattu un drone américain MQ-9 près de Jask et détruit un drone de surface. Aucune de ces affirmations n’est vérifiée de façon indépendante ; le commandement américain (CENTCOM) répète que les principales routes de transit ont été déminées et « restent dégagées ». L’agence britannique UKMTO signale un pétrolier touché par un « projectile inconnu » au large de Shinas (Oman). Sur le marché, le Brent de février cède ≈ 0,2 % à 88,25 $ et le WTI 0,3 % à 81 $, selon BFM Bourse.</p></div>
+    <div class="block"><span class="label">Le contexte</span><p>Le détroit, fermé depuis le début de la guerre américano-israélienne contre l’Iran fin février, avait rouvert en juin après un accord-cadre, puis refermé le 8 juillet ; Washington impose un blocus des ports iraniens. Mercredi, Donald Trump a dit n’avoir « aucun plan immédiat » contre Téhéran, ce qui a fait reculer le brut de plus de 3 %. Oman et le Pakistan mènent une médiation pour rétablir le trafic. L’interdiction iranienne du détroit aux navires faisant escale en Israël entre en vigueur le 1er janvier. Le Brent reste en hausse d’≈ 45 % sur l’année, en route vers sa plus forte progression annuelle depuis 2021 ; ING le voit vers 70 $ fin 2027 si l’offre se rétablit.</p></div>
+    <div class="impact">
+      <span class="label">Impact probable</span>
+      <ul>
+        <li>Le marché ne réagit plus aux revendications iraniennes non confirmées ; seule une attaque attestée par l’UKMTO ou le CENTCOM, ou un revirement de Washington, rouvrirait la prime de risque.</li>
+        <li>TotalEnergies reste porté par un pétrole durablement élevé ; aériennes et chimie profitent du reflux de la semaine.</li>
+        <li>Le 1er janvier est le prochain test, dans un marché très peu liquide.</li>
+      </ul>
+    </div>
+    <p class="src">Sources : <a href="https://www.trtworld.com/article/98ef98f474e0">TRT World</a> · <a href="https://www.newsquawk.com/headlines/irans-army-says-four-more-tankers-caught-fire-after-hitting-mines-east-of-hormuz-and-that-11-vessels-hit-mines-in-the-past-two-days-adds-the-strait-remains-closed-to-non-compliant-vessels-according-to-tasnim-and-snn">Newsquawk</a> · <a href="https://www.newarab.com/news/iran-says-four-tankers-hit-mines-hormuz-us-drone-downed">The New Arab</a> · <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-avant-la-pause-de-noel-le-cac-40-termine-en-hausse-porte-par-l-extension-de-la-treve-commerciale-entre-pekin-et-washington-1176274.html">BFM Bourse</a> · <a href="https://easternherald.com/market/oil-prices-today-brent-90-trump-rules-out-iran-strike/">Eastern Herald</a> · <a href="https://invezz.com/news/2026/12/23/oil-price-today-brent-holds-near-91-midday-hormuz-mines-eia-trump/">Invezz</a></p>
+  </article>
+
+  <article class="dossier">
+    <div class="kicker"><span class="chip hot">Wall Street</span><span class="chip">Taux</span><span class="chip">Fed</span></div>
+    <h3>Le « rallye de Noël » démarre : le S&amp;P 500 repasse ses moyennes mobiles, le VIX sous 15</h3>
+    <div class="block"><span class="label">Les faits</span><p>Dans une séance close à 13 h (heure de New York), le S&amp;P 500 gagne 0,71 % à 7 430,93 points (plus haut du jour 7 436,59), le Dow Jones 0,86 % (+433 points) à 50 539,15 et le Nasdaq Composite 0,63 % à 25 187,15. Les trois indices signent une deuxième semaine de hausse ; le Dow termine pour la deuxième fois d’affilée au-dessus de 50 000 points. Les onze secteurs du S&amp;P progressent, l’immobilier et les services de communication de plus de 1 % ; Cisco (+1,63 %, 133,23 $) et Visa (+1,58 %, 447,44 $) battent leurs records de clôture. Generac (+6,4 %) et Tapestry (+5,8 %) mènent, Teradyne (−2,7 %) et Corning (−1,8 %) ferment la marche. Le VIX recule à 14,82, contre 25,4 le 15 décembre.</p></div>
+    <div class="block"><span class="label">Le contexte</span><p>Le « rallye du père Noël » couvre les cinq dernières séances de l’année et les deux premières de janvier ; il a échoué les trois dernières années, rappelle 24/7 Wall St. Le S&amp;P 500 reste à 5 % de son record du 6 octobre. Le 10 ans se maintient à 5,02-5,03 %, en hausse de 86 pb depuis fin 2025, sa plus forte progression annuelle depuis 2022 ; le taux immobilier à 30 ans de Freddie Mac atteint 7,21 %. Après l’inflation PCE sous-jacente à 3,4 %, les opérateurs voient à ≈ 85 % une hausse de la Fed le 27 janvier. Les minutes de décembre tomberont mercredi 30 ; le rapport sur l’emploi, le 8 janvier.</p></div>
+    <div class="impact">
+      <span class="label">Impact probable</span>
+      <ul>
+        <li>La clôture au-dessus des MM50 et MM200 améliore le profil technique du S&amp;P 500, mais dans des volumes de fête qui la rendent fragile.</li>
+        <li>Un 10 ans à 5 % reste la limite des valorisations : les minutes de la Fed sont le principal risque de la semaine prochaine.</li>
+        <li>CL2, qui double chaque jour le marché américain en euros, profite d’un dollar ferme et d’une volatilité basse.</li>
+      </ul>
+    </div>
+    <p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/la-periode-du-rallye-de-noel-demarre-en-beaute-8635e38228001a6042facfccc81101a0">Boursorama (Reuters)</a> · <a href="https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026">The Company Chronicle</a> · <a href="https://247wallst.com/investing/2026/12/24/stock-market-today-a-holiday-shortened-day-starts-the-santa-claus-rally-period/">24/7 Wall St.</a> · <a href="https://businessupturn.com/usa/money/us-markets/us-market-today-december-24-wall-street-opens-higher-on-christmas-eve-as-dow-s-p-500-and-nasdaq-extend-gains/">Business Upturn</a> · <a href="https://thecryptodesk.substack.com/p/the-crypto-desk-thursday-24-december">The Crypto Desk</a></p>
+  </article>
+
+  <article class="dossier">
+    <div class="kicker"><span class="chip hot">Europe</span><span class="chip">Fusions-acquisitions</span><span class="chip">Euro</span></div>
+    <h3>Sixième hausse pour Paris et l’Europe, Imperial Brands prêt à céder pour 30 Md£</h3>
+    <div class="block"><span class="label">Les faits</span><p>Le CAC 40 gagne 0,32 % à 8 382,20 points, le SBF 120 ≈ 0,34 %, l’Euro Stoxx 50 0,25 % et le Stoxx 600 0,19 %, sa sixième hausse d’affilée, au plus haut de cinq semaines en séance. Les banques (+0,41 %), la technologie (+0,30 %) et la défense (+0,26 %, près d’un sommet de quatre mois) tiennent la tête. À Paris, Renault (+2,1 %) et Stellantis (+1,45 %) profitent de la trêve, Nexity (+3,9 %) d’un projet de cession de ses résidences étudiantes, Ubisoft (+5,8 %) et Eurazeo (+3,2 %, après −11 % la veille) rebondissent ; Bolloré (−1,1 %) et Technip Energies (−0,7 %) reculent. À Londres, Imperial Brands bondit de 4,9 % : son conseil se dit unanimement « enclin à recommander » la cinquième offre, présentée comme finale, d’Altria et Japan Tobacco à 40 £ par action, soit ≈ 30,2 Md£ et une prime de 32 % sur le cours du 25 novembre. JT reprendrait les activités américaines ; la date limite pour une offre ferme est repoussée au 15 janvier.</p></div>
+    <div class="block"><span class="label">Le contexte</span><p>Le Stoxx 600 affiche ≈ +11,2 % depuis janvier, devant le S&amp;P 500 (+8,6 %), quand le CAC 40 (+2,9 %) reste pénalisé par les finances publiques et la présidentielle avancée aux 11 et 25 avril. L’euro (1,0694 $ selon Reuters, fixing BCE 1,0695) reste proche de son plus bas de l’année (1,0686) et file vers sa plus forte baisse annuelle face au dollar depuis onze ans (plus de 9 %). Le gouverneur grec Yannis Stournaras juge que la BCE devrait suspendre ses hausses à sa prochaine réunion, alors que les opérateurs prêtaient ≈ 60 % de chances à une hausse en mars.</p></div>
+    <div class="impact">
+      <span class="label">Impact probable</span>
+      <ul>
+        <li>Les fusions dans les secteurs défensifs à fort rendement (tabac) montrent que les industriels jugent les valorisations européennes encore attractives.</li>
+        <li>Une BCE qui marquerait une pause soulagerait l’OAT mais rognerait l’argument de marge d’intérêt des banques (BNP Paribas, Société Générale).</li>
+        <li>Paris reprend lundi pour quatre séances, dont une écourtée le 31 décembre.</li>
+      </ul>
+    </div>
+    <p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/l-europe-enchaine-une-sixieme-seance-dans-le-vert-avant-noel-b856fdaf0fbbdffc87cfccaa5e3d404b">Boursorama (Reuters)</a> · <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-avant-la-pause-de-noel-le-cac-40-termine-en-hausse-porte-par-l-extension-de-la-treve-commerciale-entre-pekin-et-washington-1176274.html">BFM Bourse</a> · <a href="https://ph.investing.com/news/stock-market-news/imperial-brands-minded-to-recommend-fifth-altria-japan-tobacco-bid-shares-jump-2768412">Investing.com</a> · <a href="https://qz.com/altria-japan-tobacco-imperial-brands-final-bid-122326">Quartz</a> · <a href="https://libnanews.com/point-economique-du-24-decembre-treve-commerciale-marches-en-hausse-avant-noel-et-taux-toujours-eleves/">Libnanews</a></p>
+  </article>
+
+  <article class="dossier">
+    <div class="kicker"><span class="chip hot">Crypto</span><span class="chip">Dérivés</span><span class="chip">ETF</span></div>
+    <h3>Bitcoin : pointe à 49 756 $ avant une échéance d’options de 9,5 Md$ le jour de Noël</h3>
+    <div class="block"><span class="label">Les faits</span><p>Le bitcoin a gagné jusqu’à 5,9 % jeudi, à 49 756 $ vers 16 h (heure de Paris) selon CoinTurk, avant de revenir vers 48 400 $ en soirée (+3,1 % sur la bougie du jour, Yahoo). L’ether cote ≈ 1 546 $ et Solana ≈ 60 $ ; la capitalisation totale du marché est remontée vers 1 780-1 810 Md$. Les ETF bitcoin au comptant américains ont repris 19,8 M$ mercredi après deux séances de sorties, grâce à IBIT de BlackRock (+58,7 M$), quand le fonds de Grayscale perdait 39,2 M$ ; les ETF ether ont perdu 13,7 M$. Les contrats bitcoin de décembre du CME ont cessé de coter jeudi à 17 h (heure de Paris). Vendredi à 9 h, ≈ 195 000 BTC d’options (≈ 9,3-9,6 Md$) et ≈ 865 000 ETH (≈ 1,3 Md$) expirent chez Deribit, soit ≈ 44 % de l’encours ; la « douleur maximale » ressort vers 60 000-62 000 $ pour le bitcoin et vers 1 770 $ pour l’ether.</p></div>
+    <div class="block"><span class="label">Le contexte</span><p>Le bitcoin perd ≈ 45 % depuis janvier et les ETF au comptant ≈ 7,8 Md$ en 2026, dont ≈ 2 Md$ en décembre ; l’indice de sentiment Fear &amp; Greed est à 13, « peur extrême ». Le responsable commercial de Deribit décrit d’importantes protections à 45 000, 40 000 et 35 000 $. Ryan Kirkley (Global Settlement Network) n’exclut pas un retour vers 40 000-41 000 $ et estime qu’un plancher durable exigerait des entrées régulières dans les ETF et un retour au-dessus de 50 000 $. Côté régulation, le Trésor américain a finalisé sa règle d’application du GENIUS Act pour les émetteurs de stablecoins agréés par les États.</p></div>
+    <div class="impact">
+      <span class="label">Impact probable</span>
+      <ul>
+        <li>La douleur maximale, très au-dessus du cours, signifie surtout que la plupart des options d’achat expireront sans valeur ; son effet d’aimant est incertain.</li>
+        <li>Après l’échéance, la levée des couvertures peut amplifier les mouvements dans un marché sans Wall Street vendredi.</li>
+        <li>Les 50 000 $ restent la ligne de partage pour les analystes ; un nouveau jour d’entrées dans les ETF serait le premier signal de demande au comptant.</li>
+      </ul>
+    </div>
+    <p class="src">Sources : <a href="https://en.coin-turk.com/bitcoin-nears-50000-as-9-5-billion-options-expiry-etf-outflows-loom/">CoinTurk</a> · <a href="https://thecryptodesk.substack.com/p/the-crypto-desk-thursday-24-december">The Crypto Desk</a> · <a href="https://marketintellabs.com/research/bitcoin-christmas-options-max-pain">MarketIntelLabs</a> · <a href="https://finance.biggo.com/news/dbbe0287-a19e-4eb4-adf8-246d775e9705">BigGo Finance</a> · <a href="https://en.bitcoinhaber.net/deribit-faces-10-6-billion-bitcoin-ether-options-expiry">Bitcoinhaber</a> · <a href="https://crypto.news/bitcoin-40000-retest-spot-etf-outflows-ryan-kirkley">crypto.news</a></p>
+  </article>
+</section>
+
+<section id="breves">
+  <div class="sec-head">
+    <span class="label">Brèves</span>
+    <h2>Le reste de l’actualité</h2>
+  </div>
+  <div class="breves">
+    <div>
+      <h3>Entreprises</h3>
+      <ul>
+        <li><strong>Abivax</strong> : +3 % après le dépôt de sa demande d’autorisation aux États-Unis pour son traitement phare ; <strong>Ramsay Générale de Santé</strong> s’envole de 15,5 %. <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-avant-la-pause-de-noel-le-cac-40-termine-en-hausse-porte-par-l-extension-de-la-treve-commerciale-entre-pekin-et-washington-1176274.html">BFM Bourse</a></li>
+        <li><strong>Christian Dior / Agache</strong> : assemblée des actionnaires de Christian Dior le 30 décembre pour la fusion avec Agache (17,4 actions Dior pour une Agache) ; l’entité, rebaptisée Agache, détiendra 49,76 % du capital de LVMH et 65,55 % des droits de vote. Offre aux minoritaires de Dior déposée en janvier. <a href="https://www.ideal-investisseur.fr/actions-b/christian-dior-le-conseil-approuve-la-fusion-avec-agache-vote-des-actionnaires-le-30-decembre/29877.html">Idéal Investisseur</a> · <a href="https://fashionunited.fr/actualite/business/le-conseil-dadministration-de-dior-approuve-la-fusion-avec-agache-et-la-restructuration-de-lentreprise/2026112343655">FashionUnited</a></li>
+        <li><strong>TotalEnergies</strong> : détachement du deuxième acompte 2026 de 0,90 € le 31 décembre, paiement le 5 janvier. <a href="https://www.abcbourse.com/marches/totalenergies-releve-son-deuxieme-acompte-sur-dividende-2026-a-0-90-euro-par-act_700167">ABC Bourse</a></li>
+        <li><strong>Fortescue</strong> : +6,5 % à Sydney après la fin de son bras de fer avec les acheteurs chinois de minerai de fer ; le groupe accuse 15 Mt de retard de ventes. <a href="https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026">The Company Chronicle</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Géopolitique</h3>
+      <ul>
+        <li><strong>Ukraine</strong> : la première des trois trêves de 48 heures négociées par Washington a commencé dans la nuit ; Moscou dénonce 346 violations, Kiev plus de 100, mais aucune frappe à longue portée n’est signalée. Prochaines trêves du 31 décembre au 2 janvier et du 6 au 8 janvier, sous supervision du commandement américain en Europe. <a href="https://abcnews.com/International/ukraine-russia-allege-christmas-ceasefire-violations-truce-begins/story?id=139166162">ABC News</a> · <a href="https://kyivindependent.com/trumps-christmas-ceasefire-faces-1st-day-violations-as-ukraine-reports-russian-attacks/">Kyiv Independent</a> · <a href="https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire">NPR</a></li>
+        <li><strong>Ukraine</strong> : au moins 23 morts dans les frappes russes à longue portée lancées juste avant la trêve, selon Kiev. <a href="https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire">PBS (AP)</a></li>
+        <li><strong>Golfe</strong> : Washington avertit que les hostilités avec l’Iran peuvent « s’intensifier rapidement » ; le cargo M/V Ken G a été immobilisé par une frappe américaine en tentant de forcer le blocus. <a href="https://www.euronews.com/2026/12/23/us-warns-hostilities-with-iran-may-escalate-rapidly-as-iranian-attacks-and-hormuz-clashes-">Euronews</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Macro</h3>
+      <ul>
+        <li><strong>Asie</strong> : le Nikkei gagne 0,70 % à 60 615 points, le Hang Seng 0,46 %, le Kospi 0,44 % ; le yen reste vers 162 pour un dollar. <a href="https://libnanews.com/point-economique-du-24-decembre-treve-commerciale-marches-en-hausse-avant-noel-et-taux-toujours-eleves/">Libnanews</a></li>
+        <li><strong>Dollar</strong> : en route vers une hausse annuelle de plus de 8 % ; l’or remonte de 0,8 % à 3 647 $, mais perd ≈ 16 % depuis janvier. <a href="https://www.boursorama.com/bourse/actualites/l-europe-enchaine-une-sixieme-seance-dans-le-vert-avant-noel-b856fdaf0fbbdffc87cfccaa5e3d404b">Boursorama (Reuters)</a></li>
+        <li><strong>Semaine prochaine</strong> : peu de statistiques, minutes de la Fed mercredi et PMI chinois jeudi. <a href="https://www.litefinance.org/blog/analysts-opinions/weekly-economic-calendar-for-28122026-03012027/">LiteFinance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Crypto</h3>
+      <ul>
+        <li><strong>Chine</strong> : la NDRC propose de traiter l’importation, la réparation et le stockage de machines de minage comme du minage ; consultation jusqu’au 21 janvier. <a href="https://thecryptodesk.substack.com/p/the-crypto-desk-thursday-24-december">The Crypto Desk</a></li>
+        <li><strong>World Liberty Financial</strong> : le fonds émirien Aryam, adossé à cheikh Tahnoun, cède sa participation de 49 % à une association américaine dirigée par Tom Harkin. <a href="https://thecryptodesk.substack.com/p/the-crypto-desk-thursday-24-december">The Crypto Desk</a></li>
+        <li><strong>Paribu</strong> : la plateforme turque perd 13,6 M$ dans le vol d’un portefeuille chaud et promet de couvrir les pertes ; l’Ukraine promulgue sa loi sur les cryptos, avec une fiscalité au 1er juillet 2027. <a href="https://thecryptodesk.substack.com/p/the-crypto-desk-thursday-24-december">The Crypto Desk</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="secteurs">
+  <div class="sec-head">
+    <span class="label">Rotation</span>
+    <h2>Secteurs gagnants et perdants</h2>
+  </div>
+  <div class="sectors">
+    <div><span class="label up">Profitent</span><ul>
+      <li><strong>Automobile européenne</strong> : Renault +2,1 %, Stellantis +1,45 %, avec la trêve sino-américaine.</li>
+      <li><strong>Mines</strong> : +1,78 % à Londres ; Fortescue +6,5 % à Sydney.</li>
+      <li><strong>Immobilier et communication (États-Unis)</strong> : plus de 1 % chacun ; Cisco et Visa à des records.</li>
+      <li><strong>Banques et défense européennes</strong> : +0,41 % et +0,26 %, la défense près d’un sommet de quatre mois.</li>
+      <li><strong>Tabac</strong> : Imperial Brands +4,9 % sur l’offre à 40 £.</li>
+    </ul></div>
+    <div><span class="label down">Pâtissent</span><ul>
+      <li><strong>Semi-conducteurs américains</strong> : SOX −0,9 %, seul groupe en baisse ; Teradyne −2,7 %, Corning −1,8 %.</li>
+      <li><strong>Gaz européen</strong> : TTF −5,1 % à 66,5 €.</li>
+      <li><strong>Holdings et services parapétroliers à Paris</strong> : Bolloré −1,1 %, Technip Energies −0,7 %, Lagardère −2,3 %.</li>
+      <li><strong>Distribution spécialisée</strong> : Fnac Darty −1,6 %.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="watchlist">
+  <div class="sec-head">
+    <span class="label">Ma watchlist</span>
+    <h2>Tes valeurs</h2>
+    <p class="note">Repères informatifs : niveaux techniques calculés sur un an de cours et consensus des analystes. Ce ne sont ni des prévisions ni des recommandations. En premier, les valeurs qui franchissent un niveau ou en sont à moins de 2 %. Fondamentaux repris de l’édition précédente (consensus FactSet compilé par Boursorama, relevé le 20 décembre), PER et rendements rapportés au cours du jour.</p>
+    <nav class="fiche-nav" aria-label="Fiches"><a href="#f-gspc">S&amp;P 500</a><a href="#f-bnppa">BNP Paribas</a><a href="#f-cl2pa">CL2 – Amundi MSCI USA x2</a><a href="#f-glepa">Société Générale</a><a href="#f-ndx">Nasdaq 100</a><a href="#f-dji">Dow Jones</a><a href="#f-ttepa">TotalEnergies</a><a href="#f-mcpa">LVMH</a><a href="#f-asmlas">ASML Holding</a><a href="#f-ethusd">Ether</a><a href="#f-btcusd">Bitcoin</a></nav>
+  </div>
+  <div class="fiches">
+<article class="fiche" id="f-gspc">
+<div class="fiche-head">
+<h3>S&amp;P 500 (^GSPC)</h3>
+<span class="fiche-price">7 431 pts · <span class="up">+0,71 % aujourd’hui</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +8,6 %</span> · <span class="up">+3,26 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">Indice</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Franchissement : clôture au-dessus de la MM50 (7 406 pts, −0,3 %) et de la MM200 (7 391 pts, −0,5 %)</strong>, sous lesquelles l’indice terminait mercredi ; R1 à 7 552 pts (+1,6 %), S1 à 7 306 pts (−1,7 %). +0,71 % à 7 430,93 pts, plus haute clôture depuis début décembre, en séance écourtée. Les onze secteurs montent, immobilier et communication en tête ; seuls les semi-conducteurs reculent (SOX −0,9 %). Cisco et Visa battent leurs records ; le VIX tombe à 14,82.</p>
+</div>
+<dl class="metrics"><div><dt>PER 12 mois (FactSet)</dt><dd>16,6 (11/12)</dd></div><div><dt>Moyennes 5 / 10 ans</dt><dd>19,7 / 19,1</dd></div><div><dt>Écart MM200</dt><dd>+0,5 %</dd></div><div><dt>Tendance</dt><dd>Neutre à haussière : au-dessus des MM50 et MM200</dd></div><div><dt>Position 1 an</dt><dd>73 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 73 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 70.8%">MM50 · MM200</span>
+<span class="range-ma" style="left: 71.3%"></span>
+<span class="range-ma" style="left: 70.3%"></span>
+<span class="range-tick sup" style="left: 43.7%"></span><span class="range-tag sup" style="left: 43.7%">S2</span>
+<span class="range-tick sup" style="left: 64.7%"></span><span class="range-tag sup row2" style="left: 64.7%">S1</span>
+<span class="range-tick res" style="left: 80.8%"></span><span class="range-tag res" style="left: 80.8%">R1</span>
+<span class="range-tick res" style="left: 97.2%"></span><span class="range-tag res row2" style="left: 97.2%">R2</span>
+<span class="range-mark" style="left: 72.9%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 6 317</span><span>Plus haut 1 an 7 845</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>7 802</span><span>+5,0 %</span></li>
+<li class="res"><span>R1</span><span>7 552</span><span>+1,6 %</span></li>
+<li class="now"><span>Cours</span><span>7 431</span><span></span></li>
+<li class="ma"><span>MM50</span><span>7 406</span><span>−0,3 %</span></li>
+<li class="ma"><span>MM200</span><span>7 391</span><span>−0,5 %</span></li>
+<li class="sup"><span>S1</span><span>7 306</span><span>−1,7 %</span></li>
+<li class="sup"><span>S2</span><span>6 984</span><span>−6,0 %</span></li>
+</ol>
+</div>
+<p>Fondamentaux repris de l’édition précédente : selon FactSet (11 décembre), l’indice se payait 16,6 fois les bénéfices attendus à douze mois, sous ses moyennes de 5 et 10 ans ; le rebond de ≈ 6,5 % depuis a remonté ce multiple. Le retour au-dessus des deux moyennes mobiles, qui étaient presque confondues, améliore le profil technique, mais il intervient dans des volumes de fête. Le frein reste monétaire : 10 ans à 5,03 %, inflation sous-jacente à 3,4 % et une hausse de la Fed jugée probable à ≈ 85 % le 27 janvier. L’indice reste à 5 % de son record du 6 octobre.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">7 552 pts (+1,6 %)</span><p class="note">R1 à 7 552, puis R2 à 7 802 ; rallye de fin d’année prolongé et veto ou report de la loi sur les puces.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">7 306 pts (−1,7 %)</span><p class="note">Rechute sous la MM200 (7 391), puis S1 à 7 306 ; minutes de la Fed restrictives le 30 décembre ou loi sur les puces suivie d’une riposte chinoise.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas d’objectif de consensus pour un indice ; voir le PER ci-dessus.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/la-periode-du-rallye-de-noel-demarre-en-beaute-8635e38228001a6042facfccc81101a0">Boursorama (Reuters, Wall Street)</a> · <a href="https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026">The Company Chronicle</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-bnppa">
+<div class="fiche-head">
+<h3>BNP Paribas (BNP.PA)</h3>
+<span class="fiche-price">95,51 € · <span class="up">+0,22 % aujourd’hui</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +18,2 %</span> · <span class="up">+5,05 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">Value</span><span class="chip">Cyclique</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Niveau proche : la MM200 (95,70 €, +0,2 %) plafonne toujours le titre ; S1 à 94,94 € (−0,6 %), R1 à 97,09 € (+1,7 %).</strong> Cinquième hausse d’affilée, modeste (+0,22 %) dans une séance écourtée où les banques européennes gagnent 0,41 %. Pas de nouvelle propre au groupe. Le gouverneur grec Yannis Stournaras plaide pour une pause des hausses de la BCE, ce qui pourrait à terme limiter la hausse de la marge d’intérêt.</p>
+</div>
+<dl class="metrics"><div><dt>PER 2026e</dt><dd>8,2 (2027e : 7,2 ; moy. 2021-25 ≈ 7,3)</dd></div><div><dt>Rendement 2026e</dt><dd>6,3 % (6,00 €)</dd></div><div><dt>Cours / actif net 2026e</dt><dd>0,86x (110,69 €)</dd></div><div><dt>ROTE 9 mois</dt><dd>13,2 %</dd></div><div><dt>Ratio CET1</dt><dd>12,9 % au 30/09</dd></div><div><dt>Tendance</dt><dd>Rebond : au-dessus de la MM50, au contact de la MM200</dd></div><div><dt>Position 1 an</dt><dd>48 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 48 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 35.2%">MM50</span>
+<span class="range-ma" style="left: 35.2%"></span>
+<span class="range-ma-label" style="left: 48.2%">MM200</span>
+<span class="range-ma" style="left: 48.2%"></span>
+<span class="range-tick sup" style="left: 36.8%"></span><span class="range-tag sup" style="left: 36.8%">S2</span>
+<span class="range-tick sup" style="left: 46.0%"></span><span class="range-tag sup row2" style="left: 46.0%">S1</span>
+<span class="range-tick res" style="left: 52.2%"></span><span class="range-tag res" style="left: 52.2%">R1</span>
+<span class="range-tick res" style="left: 60.4%"></span><span class="range-tag res row2" style="left: 60.4%">R2</span>
+<span class="range-mark" style="left: 47.7%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 78,83</span><span>Plus haut 1 an 113,82</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>99,95</span><span>+4,6 %</span></li>
+<li class="res"><span>R1</span><span>97,09</span><span>+1,7 %</span></li>
+<li class="ma"><span>MM200</span><span>95,70</span><span>+0,2 %</span></li>
+<li class="now"><span>Cours</span><span>95,51</span><span></span></li>
+<li class="sup"><span>S1</span><span>94,94</span><span>−0,6 %</span></li>
+<li class="sup"><span>S2</span><span>91,71</span><span>−4,0 %</span></li>
+<li class="ma"><span>MM50</span><span>91,15</span><span>−4,6 %</span></li>
+</ol>
+</div>
+<p>Pourquoi « Value » et « Cyclique » (fondamentaux repris de l’édition précédente, PER rapportés au cours du jour) : ≈ 8 fois le bénéfice 2026 attendu, 0,86 fois l’actif net par action prévu fin 2026, rentabilité des fonds propres tangibles de 13,2 % sur neuf mois et rendement attendu vers 6,3 %. Les taux relevés par la BCE soutiennent la marge d’intérêt ; une pause, réclamée par certains membres du conseil, en réduirait l’élan mais soulagerait l’OAT. Le risque souverain français (écart OAT-Bund ≈ 144 pb) et la présidentielle des 11 et 25 avril restent les points de vigilance. Le titre a pris ≈ 5 % en cinq séances.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">97,09 € (+1,7 %)</span><p class="note">Clôture au-dessus de la MM200 (95,70 €), puis R1 à 97,09 € et R2 à 99,95 € ; poursuite de la rotation vers les banques européennes.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">94,94 € (−0,6 %)</span><p class="note">S1 à 94,94 €, puis S2 à 91,71 € et la MM50 (91,15 €) ; élargissement de l’écart OAT-Bund ou prises de bénéfices de fin d’année.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">118,77 € (+24,4 %)</span><p class="note">Objectif médian Boursorama/FactSet (14/12) ; fourchette n.d. ; 24 analystes : 15 à l’achat, 2 au renforcement, 6 à conserver, 1 à alléger.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/l-europe-enchaine-une-sixieme-seance-dans-le-vert-avant-noel-b856fdaf0fbbdffc87cfccaa5e3d404b">Boursorama (Reuters)</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-cl2pa">
+<div class="fiche-head">
+<h3>CL2 – Amundi MSCI USA Daily x2 Leveraged (CL2.PA)</h3>
+<span class="fiche-price">33,59 € · <span class="up">+1,57 % aujourd’hui</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +34,2 %</span> · <span class="up">≈ +6,97 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">ETF à levier x2</span><span class="chip hot">Spéculatif</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Niveau proche : R1 à 33,78 € (+0,6 %) ; S1 à 32,87 € (−2,1 %).</strong> +1,57 % à la clôture de Paris (14 h 05), qui a rattrapé la fin de séance américaine de mercredi (S&amp;P 500 +0,82 %). La hausse de jeudi à Wall Street (+0,71 %), après la fermeture de Paris, se retrouvera lundi. « 5 séances » recalculé depuis la clôture du 17 décembre (31,40 €), l’historique Yahoo omettant la séance du 18 (≈) ; MM50 et MM200 légèrement faussées (≈).</p>
+</div>
+<dl class="metrics"><div><dt>Frais courants</dt><dd>0,50 %</dd></div><div><dt>Encours</dt><dd>≈ 1,19 Md€ (11/11)</dd></div><div><dt>Réplication</dt><dd>Synthétique (swap)</dd></div><div><dt>Tendance</dt><dd>Haussière : au-dessus de la MM50 et de la MM200</dd></div><div><dt>Position 1 an</dt><dd>90 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 90 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 77.9%">MM50</span>
+<span class="range-ma" style="left: 77.9%"></span>
+<span class="range-ma-label" style="left: 63.5%">MM200</span>
+<span class="range-ma" style="left: 63.5%"></span>
+<span class="range-tick sup" style="left: 75.7%"></span><span class="range-tag sup" style="left: 75.7%">S2</span>
+<span class="range-tick sup" style="left: 84.1%"></span><span class="range-tag sup row2" style="left: 84.1%">S1</span>
+<span class="range-tick res" style="left: 91.2%"></span><span class="range-tag res" style="left: 91.2%">R1</span>
+<span class="range-tick res" style="left: 95.7%"></span><span class="range-tag res row2" style="left: 95.7%">R2</span>
+<span class="range-mark" style="left: 89.7%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 22,15</span><span>Plus haut 1 an 34,90</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>34,35</span><span>+2,3 %</span></li>
+<li class="res"><span>R1</span><span>33,78</span><span>+0,6 %</span></li>
+<li class="now"><span>Cours</span><span>33,59</span><span></span></li>
+<li class="sup"><span>S1</span><span>32,87</span><span>−2,1 %</span></li>
+<li class="ma"><span>MM50</span><span>32,08</span><span>−4,5 %</span></li>
+<li class="sup"><span>S2</span><span>31,80</span><span>−5,3 %</span></li>
+<li class="ma"><span>MM200</span><span>30,24</span><span>−10,0 %</span></li>
+</ol>
+</div>
+<p>L’ETF double chaque jour la variation du MSCI USA convertie en euros ; le levier est remis à zéro à chaque séance, si bien que sur plusieurs jours la performance s’écarte du double de l’indice, au détriment du porteur quand le marché oscille. À 90 % de sa fourchette annuelle, il s’approche de son plus haut de 34,90 €. Paris est fermée vendredi et Wall Street aussi : la prochaine cotation, lundi, intégrera la hausse américaine de jeudi et l’évolution du dollar, lui-même en légère baisse (−0,3 %).</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">33,78 € (+0,6 %)</span><p class="note">R1 à 33,78 € puis R2 à 34,35 € ; ≈ +0,3 % du marché américain en euros suffirait pour R1.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">32,87 € (−2,1 %)</span><p class="note">S1 à 32,87 €, puis la MM50 (≈ 32,08 €) et S2 à 31,80 € ; un repli de ≈ 1,1 % du marché américain en euros suffirait pour S1.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas de consensus pour un ETF : voir les fiches S&amp;P 500 et Nasdaq 100.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/la-periode-du-rallye-de-noel-demarre-en-beaute-8635e38228001a6042facfccc81101a0">Boursorama (Reuters, Wall Street)</a> · <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-avant-la-pause-de-noel-le-cac-40-termine-en-hausse-porte-par-l-extension-de-la-treve-commerciale-entre-pekin-et-washington-1176274.html">BFM Bourse</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-glepa">
+<div class="fiche-head">
+<h3>Société Générale (GLE.PA)</h3>
+<span class="fiche-price">69,98 € · <span class="up">+0,27 % aujourd’hui</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +1,8 %</span> · <span class="up">+6,30 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">Value</span><span class="chip">Cyclique</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Niveau proche : la MM200 (70,49 €, +0,7 %) reste le plafond ; S1 à 68,15 € (−2,6 %), R1 à 71,44 € (+2,1 %).</strong> Sixième hausse d’affilée (+0,27 %), au rythme du secteur. Pas de nouvelle propre au groupe.</p>
+</div>
+<dl class="metrics"><div><dt>PER 2026e</dt><dd>8,5 (2027e : 7,5 ; moy. 2021-25 ≈ 9,0)</dd></div><div><dt>Rendement 2026e</dt><dd>2,9 % (2,04 €)</dd></div><div><dt>Cours / actif net 2026e</dt><dd>0,76x (92,16 €)</dd></div><div><dt>ROTE T3</dt><dd>13,0 % (9 mois 12,3 %)</dd></div><div><dt>Ratio CET1</dt><dd>13,4 % au 30/09</dd></div><div><dt>Tendance</dt><dd>Rebond : au-dessus de la MM50, sous la MM200</dd></div><div><dt>Position 1 an</dt><dd>43 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 43 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 24.2%">MM50</span>
+<span class="range-ma" style="left: 24.2%"></span>
+<span class="range-ma-label" style="left: 45.4%">MM200</span>
+<span class="range-ma" style="left: 45.4%"></span>
+<span class="range-tick sup" style="left: 25.9%"></span><span class="range-tag sup" style="left: 25.9%">S2</span>
+<span class="range-tick sup" style="left: 36.4%"></span><span class="range-tag sup row2" style="left: 36.4%">S1</span>
+<span class="range-tick res" style="left: 49.0%"></span><span class="range-tag res" style="left: 49.0%">R1</span>
+<span class="range-tick res" style="left: 65.0%"></span><span class="range-tag res row2" style="left: 65.0%">R2</span>
+<span class="range-mark" style="left: 43.4%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 58,59</span><span>Plus haut 1 an 84,82</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>75,63</span><span>+8,1 %</span></li>
+<li class="res"><span>R1</span><span>71,44</span><span>+2,1 %</span></li>
+<li class="ma"><span>MM200</span><span>70,49</span><span>+0,7 %</span></li>
+<li class="now"><span>Cours</span><span>69,98</span><span></span></li>
+<li class="sup"><span>S1</span><span>68,15</span><span>−2,6 %</span></li>
+<li class="sup"><span>S2</span><span>65,38</span><span>−6,6 %</span></li>
+<li class="ma"><span>MM50</span><span>64,93</span><span>−7,2 %</span></li>
+</ol>
+</div>
+<p>Pourquoi « Value » et « Cyclique » (fondamentaux repris de l’édition précédente, PER rapportés au cours du jour) : ≈ 8,5 fois le bénéfice 2026 attendu, 0,76 fois l’actif net par action prévu fin 2026, pour une rentabilité des fonds propres tangibles au-dessus de 12 %. La banque a racheté 3,5 Md€ d’actions en douze mois et a lancé un programme de 1,3 Md€ le 2 décembre. Plus exposée que BNP Paribas à l’économie française, elle reste sensible à l’écart OAT-Bund ; Moody’s maintient une perspective négative sur sa note A1. Le titre bute pour la troisième séance sur sa MM200.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">71,44 € (+2,1 %)</span><p class="note">Clôture au-dessus de la MM200 (70,49 €), puis R1 à 71,44 € ; écart OAT-Bund stable et rotation vers les banques.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">68,15 € (−2,6 %)</span><p class="note">S1 à 68,15 €, puis S2 à 65,38 € ; prises de bénéfices ou tension sur la dette française.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">87,35 € (+24,8 %)</span><p class="note">Objectif médian Boursorama/FactSet (18/12) ; fourchette n.d. ; 23 analystes : 12 à l’achat, 3 au renforcement, 7 à conserver, 1 à alléger.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/l-europe-enchaine-une-sixieme-seance-dans-le-vert-avant-noel-b856fdaf0fbbdffc87cfccaa5e3d404b">Boursorama (Reuters)</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-ndx">
+<div class="fiche-head">
+<h3>Nasdaq 100 (^NDX)</h3>
+<span class="fiche-price">28 004 pts · <span class="up">+0,50 % aujourd’hui</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +10,9 %</span> · <span class="up">+2,18 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">Indice</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Niveau proche : MM200 à 28 299 pts (+1,1 %) ; S1 à 27 747 pts (−0,9 %) et MM50 à 27 654 pts (−1,2 %).</strong> +0,50 % à 28 004 pts, en retrait du S&amp;P 500 : les semi-conducteurs (SOX −0,9 %) ont reculé, seuls dans le rouge, après leur rebond de mercredi ; Nvidia gagne 0,72 % à 141,83 $, Cisco atteint un record. La loi sur les contrôles d’exportation de puces attend la décision de Donald Trump d’ici au 1er janvier.</p>
+</div>
+<dl class="metrics"><div><dt>PER prévisionnel</dt><dd>≈ 18 à 23 selon la source</dd></div><div><dt>PER passé</dt><dd>≈ 24,7 (GuruFocus, 25/11)</dd></div><div><dt>Écart MM200</dt><dd>−1,0 %</dd></div><div><dt>Tendance</dt><dd>Neutre : au-dessus de la MM50, sous la MM200</dd></div><div><dt>Position 1 an</dt><dd>61 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 61 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 60.3%">MM50 · MM200</span>
+<span class="range-ma" style="left: 56.5%"></span>
+<span class="range-ma" style="left: 64.1%"></span>
+<span class="range-tick sup" style="left: 50.9%"></span><span class="range-tag sup" style="left: 50.9%">S2</span>
+<span class="range-tick sup" style="left: 57.6%"></span><span class="range-tag sup row2" style="left: 57.6%">S1</span>
+<span class="range-tick res" style="left: 69.0%"></span><span class="range-tag res" style="left: 69.0%">R1</span>
+<span class="range-tick res" style="left: 82.2%"></span><span class="range-tag res row2" style="left: 82.2%">R2</span>
+<span class="range-mark" style="left: 60.6%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 22 841</span><span>Plus haut 1 an 31 361</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>29 846</span><span>+6,6 %</span></li>
+<li class="res"><span>R1</span><span>28 722</span><span>+2,6 %</span></li>
+<li class="ma"><span>MM200</span><span>28 299</span><span>+1,1 %</span></li>
+<li class="now"><span>Cours</span><span>28 004</span><span></span></li>
+<li class="sup"><span>S1</span><span>27 747</span><span>−0,9 %</span></li>
+<li class="ma"><span>MM50</span><span>27 654</span><span>−1,2 %</span></li>
+<li class="sup"><span>S2</span><span>27 176</span><span>−3,0 %</span></li>
+</ol>
+</div>
+<p>Fondamentaux repris de l’édition précédente. L’indice dépend plus que les autres du dossier des puces : la trêve prolongée éloigne une riposte chinoise immédiate, mais la loi américaine deviendra applicable au 1er janvier sans veto, et Pékin étudie une interdiction d’exportation de terres rares qui pourrait toucher les machines de fabrication de puces. Trump lui-même juge que la loi nuirait aux valeurs de semi-conducteurs. Le 10 ans à 5 % continue de peser sur les multiples des valeurs de croissance.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">28 299 pts (+1,1 %)</span><p class="note">MM200 à 28 299 pts, puis R1 à 28 722 ; veto ou report de la loi sur les puces.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">27 747 pts (−0,9 %)</span><p class="note">S1 à 27 747 puis la MM50 (27 654) et S2 à 27 176 ; entrée en vigueur de la loi suivie de mesures chinoises, ou taux longs en hausse.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas d’objectif de consensus pour un indice ; voir le PER ci-dessus.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/la-periode-du-rallye-de-noel-demarre-en-beaute-8635e38228001a6042facfccc81101a0">Boursorama (Reuters, Wall Street)</a> · <a href="https://www.techtimes.com/articles/332976/20261224/china-weighs-rare-earth-curbs-reaching-foreign-made-chip-tools-over-us-bill.htm">TechTimes</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-dji">
+<div class="fiche-head">
+<h3>Dow Jones (^DJI)</h3>
+<span class="fiche-price">50 539 pts · <span class="up">+0,86 % aujourd’hui</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +5,2 %</span> · <span class="up">+3,20 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">Indice</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Niveau proche : MM200 à 50 878 pts (+0,7 %), MM50 à 50 957 (+0,8 %) et R1 à 51 147 (+1,2 %) ; S1 à 49 688 pts (−1,7 %).</strong> +0,86 % (+433 points), deuxième clôture d’affilée au-dessus de 50 000 points et deuxième semaine de hausse (+1,9 % sur la semaine écourtée). Visa (+1,58 %) et Cisco (+1,63 %) atteignent des records ; les grandes banques surperforment.</p>
+</div>
+<dl class="metrics"><div><dt>PER passé (DIA)</dt><dd>≈ 19,6 (moy. 5 ans 22,7)</dd></div><div><dt>Écart MM200</dt><dd>−0,7 %</dd></div><div><dt>Tendance</dt><dd>Rebond : sous MM50 et MM200</dd></div><div><dt>Position 1 an</dt><dd>57 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 57 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 60.5%">MM50 · MM200</span>
+<span class="range-ma" style="left: 60.9%"></span>
+<span class="range-ma" style="left: 60.1%"></span>
+<span class="range-tick sup" style="left: 32.7%"></span><span class="range-tag sup" style="left: 32.7%">S2</span>
+<span class="range-tick sup" style="left: 47.8%"></span><span class="range-tag sup row2" style="left: 47.8%">S1</span>
+<span class="range-tick res" style="left: 62.9%"></span><span class="range-tag res" style="left: 62.9%">R1</span>
+<span class="range-tick res" style="left: 84.5%"></span><span class="range-tag res row2" style="left: 84.5%">R2</span>
+<span class="range-mark" style="left: 56.6%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 45 057</span><span>Plus haut 1 an 54 744</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>53 238</span><span>+5,3 %</span></li>
+<li class="res"><span>R1</span><span>51 147</span><span>+1,2 %</span></li>
+<li class="ma"><span>MM50</span><span>50 957</span><span>+0,8 %</span></li>
+<li class="ma"><span>MM200</span><span>50 878</span><span>+0,7 %</span></li>
+<li class="now"><span>Cours</span><span>50 539</span><span></span></li>
+<li class="sup"><span>S1</span><span>49 688</span><span>−1,7 %</span></li>
+<li class="sup"><span>S2</span><span>48 222</span><span>−4,6 %</span></li>
+</ol>
+</div>
+<p>Le Dow, plus exposé à la consommation, à l’industrie, à la santé et à la finance, a cette fois devancé le Nasdaq, porté par les financières et les valeurs de paiement. Sa valorisation reste sous sa moyenne de cinq ans (PER passé ≈ 19,6, non actualisé). Il bute désormais sur une zone dense entre 50 878 et 51 147 points, où se superposent ses deux moyennes mobiles et sa première résistance ; un 10 ans au-dessus de 5 % pèse sur l’immobilier et l’industrie.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">51 147 pts (+1,2 %)</span><p class="note">Franchissement de la zone MM200-MM50 (50 878-50 957), puis R1 à 51 147 ; rallye de fin d’année prolongé.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">49 688 pts (−1,7 %)</span><p class="note">S1 à 49 688, puis S2 à 48 222 ; minutes de la Fed restrictives ou signaux de ralentissement de l’investissement.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas d’objectif de consensus pour un indice ; voir le PER ci-dessus.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/la-periode-du-rallye-de-noel-demarre-en-beaute-8635e38228001a6042facfccc81101a0">Boursorama (Reuters, Wall Street)</a> · <a href="https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026">The Company Chronicle</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-ttepa">
+<div class="fiche-head">
+<h3>TotalEnergies (TTE.PA)</h3>
+<span class="fiche-price">78,89 € · <span class="down">−0,18 % aujourd’hui</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +41,9 %</span> · <span class="up">+4,75 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">Value</span><span class="chip">Cyclique</span><span class="chip hot">Décotée</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Niveau proche : MM50 à 79,92 € (+1,3 %) ; sous le cours, MM200 à 76,90 € et S1 à 76,93 € (−2,5 %).</strong> Léger repli (−0,18 %) avec un Brent de février quasi stable (≈ −0,2 % à 88,25 $) et un gaz TTF en baisse de 5,1 %. Les revendications iraniennes de 11 pétroliers touchés par des mines n’ont pas fait bouger le brut. Rappel : détachement de l’acompte de 0,90 € le 31 décembre (paiement le 5 janvier), qui fera mécaniquement baisser le cours d’autant ce jour-là.</p>
+</div>
+<dl class="metrics"><div><dt>PER 2026e</dt><dd>6,5 (2027e : 7,3 ; moy. 2021-25 ≈ 8,8)</dd></div><div><dt>Rendement 2026e</dt><dd>4,9 % (3,84 €)</dd></div><div><dt>Dette nette 2026e</dt><dd>16,0 Md€ (24,2 en 2025, 13,0 en 2027e)</dd></div><div><dt>BNA 2026e / 2027e</dt><dd>12,11 € / 10,86 €</dd></div><div><dt>Tendance</dt><dd>Neutre : au-dessus de la MM200, sous la MM50</dd></div><div><dt>Position 1 an</dt><dd>78 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 78 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 81.6%">MM50</span>
+<span class="range-ma" style="left: 81.6%"></span>
+<span class="range-ma-label" style="left: 72.3%">MM200</span>
+<span class="range-ma" style="left: 72.3%"></span>
+<span class="range-tick sup" style="left: 64.5%"></span><span class="range-tag sup" style="left: 64.5%">S2</span>
+<span class="range-tick sup" style="left: 72.4%"></span><span class="range-tag sup row2" style="left: 72.4%">S1</span>
+<span class="range-tick res" style="left: 85.6%"></span><span class="range-tag res" style="left: 85.6%">R1</span>
+<span class="range-tick res" style="left: 90.0%"></span><span class="range-tag res row2" style="left: 90.0%">R2</span>
+<span class="range-mark" style="left: 78.4%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 53,29</span><span>Plus haut 1 an 85,94</span></div>
+<ol class="ladder">
+<li class="res"><span>R2</span><span>82,69</span><span>+4,8 %</span></li>
+<li class="res"><span>R1</span><span>81,25</span><span>+3,0 %</span></li>
+<li class="ma"><span>MM50</span><span>79,92</span><span>+1,3 %</span></li>
+<li class="now"><span>Cours</span><span>78,89</span><span></span></li>
+<li class="sup"><span>S1</span><span>76,93</span><span>−2,5 %</span></li>
+<li class="ma"><span>MM200</span><span>76,90</span><span>−2,5 %</span></li>
+<li class="sup"><span>S2</span><span>74,35</span><span>−5,8 %</span></li>
+</ol>
+</div>
+<p>Pourquoi « Value », « Cyclique » et « Décotée » (fondamentaux repris de l’édition précédente, PER rapportés au cours du jour) : ≈ 6,5 fois le bénéfice 2026 attendu, ≈ 26 % sous sa moyenne 2021-2025, un rendement proche de 5 % et une dette nette que le consensus voit reculer. La décote reflète un bénéfice 2026 gonflé par la guerre dans le Golfe, que le consensus voit baisser d’environ 10 % en 2027. Le titre reste coincé entre sa MM200 et sa MM50, à l’image d’un brut qui oscille entre l’apaisement de Washington et les incidents à Ormuz ; l’interdiction iranienne du 1er janvier est le prochain test.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">79,92 € (+1,3 %)</span><p class="note">MM50 à 79,92 €, puis R1 à 81,25 € ; incident confirmé à Ormuz ou escalade autour du 1er janvier.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">76,93 € (−2,5 %)</span><p class="note">S1 et la MM200 (76,90-76,93 €), puis S2 à 74,35 € ; accord sur un mécanisme de passage à Ormuz. Le détachement de 0,90 € du 31 décembre représente à lui seul ≈ −1,1 %.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">92,77 € (+17,6 %)</span><p class="note">Objectif médian Boursorama/FactSet (14/12) ; fourchette n.d. ; 25 analystes : 14 à l’achat, 1 au renforcement, 7 à conserver, 3 à alléger.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-avant-la-pause-de-noel-le-cac-40-termine-en-hausse-porte-par-l-extension-de-la-treve-commerciale-entre-pekin-et-washington-1176274.html">BFM Bourse</a> · <a href="https://www.abcbourse.com/marches/totalenergies-releve-son-deuxieme-acompte-sur-dividende-2026-a-0-90-euro-par-act_700167">ABC Bourse</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-mcpa">
+<div class="fiche-head">
+<h3>LVMH (MC.PA)</h3>
+<span class="fiche-price">373,20 € · <span class="up">+0,24 % aujourd’hui</span> <span class="ytd-box down" title="Performance depuis le 1er janvier">YTD −42,1 %</span> · <span class="up">+2,82 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">Qualité</span><span class="chip">Cyclique</span><span class="chip hot">Décotée</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Niveau proche : R1 à 378,38 € (+1,4 %) ; plus bas annuel à 357,15 € (−4,3 %).</strong> +0,24 % à 373,20 €, dans le sillage du CAC 40, la prolongation de la trêve sino-américaine soutenant le secteur. Assemblée des actionnaires de Christian Dior le 30 décembre sur la fusion avec Agache, qui détiendra 49,76 % du capital et 65,55 % des droits de vote de LVMH.</p>
+</div>
+<dl class="metrics"><div><dt>PER 2026e</dt><dd>17,2 (2027e : 16,3 ; moy. 2021-25 ≈ 26,7)</dd></div><div><dt>Rendement 2026e</dt><dd>3,5 % (13,00 €)</dd></div><div><dt>Dette nette 2026e</dt><dd>5,9 Md€ (2,7 Md€ en 2027e)</dd></div><div><dt>BNA 2026e / 2027e</dt><dd>21,74 € / 22,95 €</dd></div><div><dt>Tendance</dt><dd>Baissière : sous MM50 et MM200, près du plus bas annuel</dd></div><div><dt>Position 1 an</dt><dd>5 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 5 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 11.2%">MM50</span>
+<span class="range-ma" style="left: 11.2%"></span>
+<span class="range-ma-label" style="left: 28.5%">MM200</span>
+<span class="range-ma" style="left: 28.5%"></span>
+<span class="range-tick sup" style="left: 0.0%"></span><span class="range-tag sup" style="left: 0.0%">S1</span>
+<span class="range-tick res" style="left: 7.1%"></span><span class="range-tag res row2" style="left: 7.1%">R1</span>
+<span class="range-tick res" style="left: 15.7%"></span><span class="range-tag res" style="left: 15.7%">R2</span>
+<span class="range-mark" style="left: 5.4%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 357,15</span><span>Plus haut 1 an 654,30</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM200</span><span>441,90</span><span>+18,4 %</span></li>
+<li class="res"><span>R2</span><span>403,85</span><span>+8,2 %</span></li>
+<li class="ma"><span>MM50</span><span>390,47</span><span>+4,6 %</span></li>
+<li class="res"><span>R1</span><span>378,38</span><span>+1,4 %</span></li>
+<li class="now"><span>Cours</span><span>373,20</span><span></span></li>
+<li class="sup"><span>S1</span><span>357,15</span><span>−4,3 %</span></li>
+</ol>
+</div>
+<p>Pourquoi « Qualité », « Cyclique » et « Décotée » (fondamentaux repris de l’édition précédente, PER rapportés au cours du jour) : marques fortes, dette nette attendue à 5,9 Md€ puis 2,7 Md€, dividende de 13 €, mais une activité très sensible aux consommateurs chinois et américains ; ≈ 17 fois le bénéfice 2026 attendu contre ≈ 27 en moyenne sur 2021-2025. La trêve prolongée jusqu’en juillet réduit un risque pour les ventes en Chine. La simplification de la holding familiale ne change pas les comptes de LVMH mais renforce le contrôle des Arnault ; les ventes annuelles du 28 janvier seront le premier vrai test.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">378,38 € (+1,4 %)</span><p class="note">R1 à 378,38 €, puis la MM50 (390,47 €) et R2 à 403,85 € ; rachats de positions vendeuses sur un secteur délaissé.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">357,15 € (−4,3 %)</span><p class="note">Plus bas annuel ; une clôture en dessous laisserait le titre sans repère technique sur un an.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">463,95 € (+24,3 %)</span><p class="note">Objectif médian Boursorama/FactSet (18/12 ; Idéal Investisseur cite 454 €) ; fourchette n.d. (plus bas connu : Berenberg 350 €) ; 30 analystes : 10 à l’achat, 4 au renforcement, 15 à conserver, 1 à alléger.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.ideal-investisseur.fr/actions-b/christian-dior-le-conseil-approuve-la-fusion-avec-agache-vote-des-actionnaires-le-30-decembre/29877.html">Idéal Investisseur</a> · <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-avant-la-pause-de-noel-le-cac-40-termine-en-hausse-porte-par-l-extension-de-la-treve-commerciale-entre-pekin-et-washington-1176274.html">BFM Bourse</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-asmlas">
+<div class="fiche-head">
+<h3>ASML Holding (ASML.AS)</h3>
+<span class="fiche-price">1 272 € · <span class="up">+0,76 % aujourd’hui</span> <span class="ytd-box up" title="Performance depuis le 1er janvier">YTD +38,0 %</span> · <span class="down">−2,09 % sur 5 séances</span></span>
+</div>
+<div class="tags"><span class="chip">Croissance</span><span class="chip">Qualité</span><span class="chip hot">Décotée</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Au contact de l’ancienne résistance de 1 274 € (non retenue ce soir, car à moins de 0,5 % du cours) ; R1 à 1 310 € (+3,0 %), confondue avec la MM50 (1 306 €), S1 à 1 240 € (−2,5 %).</strong> +0,76 % à Amsterdam (+0,95 % selon Reuters), avec BE Semiconductor (+1,5 %) et STMicroelectronics (+1,3 %), au lendemain de la prolongation de la trêve. Selon Reuters, Pékin étudie l’extension de ses contrôles de terres rares aux machines de fabrication de puces étrangères qui en contiennent ; les aimants des machines d’ASML sont concernés. ASML n’a pas commenté. Donald Trump a jusqu’au 1er janvier pour agir sur la loi qui contient le MATCH Act.</p>
+</div>
+<dl class="metrics"><div><dt>PER 2026e</dt><dd>29,9 (2027e : 21,5 ; moy. 2021-25 ≈ 38,4)</dd></div><div><dt>Rendement 2026e</dt><dd>0,7 % (8,76 €)</dd></div><div><dt>Trésorerie nette 2026e</dt><dd>≈ 14,0 Md€ (23,9 Md€ en 2027e)</dd></div><div><dt>BNA 2026e / 2027e</dt><dd>42,53 € / 59,23 €</dd></div><div><dt>Tendance</dt><dd>Baissière à court terme : sous MM50 et MM200</dd></div><div><dt>Position 1 an</dt><dd>44 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 44 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 48.5%">MM50</span>
+<span class="range-ma" style="left: 48.5%"></span>
+<span class="range-ma-label" style="left: 60.0%">MM200</span>
+<span class="range-ma" style="left: 60.0%"></span>
+<span class="range-tick sup" style="left: 37.2%"></span><span class="range-tag sup" style="left: 37.2%">S2</span>
+<span class="range-tick sup" style="left: 40.7%"></span><span class="range-tag sup row2" style="left: 40.7%">S1</span>
+<span class="range-tick res" style="left: 49.0%"></span><span class="range-tag res" style="left: 49.0%">R1</span>
+<span class="range-tick res" style="left: 51.8%"></span><span class="range-tag res row2" style="left: 51.8%">R2</span>
+<span class="range-mark" style="left: 44.5%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 897</span><span>Plus haut 1 an 1 741</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM200</span><span>1 403</span><span>+10,3 %</span></li>
+<li class="res"><span>R2</span><span>1 334</span><span>+4,9 %</span></li>
+<li class="res"><span>R1</span><span>1 310</span><span>+3,0 %</span></li>
+<li class="ma"><span>MM50</span><span>1 306</span><span>+2,7 %</span></li>
+<li class="now"><span>Cours</span><span>1 272</span><span></span></li>
+<li class="sup"><span>S1</span><span>1 240</span><span>−2,5 %</span></li>
+<li class="sup"><span>S2</span><span>1 211</span><span>−4,8 %</span></li>
+</ol>
+</div>
+<p>Pourquoi « Croissance », « Qualité » et « Décotée » (fondamentaux repris de l’édition précédente, PER rapportés au cours du jour) : seul fabricant mondial de machines EUV, sans dette, ≈ 30 fois le bénéfice 2026 attendu et ≈ 21 fois celui de 2027, nettement sous sa moyenne 2021-2025 (≈ 38). Le titre concentre désormais deux risques : le MATCH Act, qui vise les machines DUV à immersion et leur maintenance en Chine (≈ 20 % du chiffre d’affaires), et une éventuelle riposte chinoise sur les terres rares qui toucherait sa chaîne d’approvisionnement. Le gouvernement néerlandais s’oppose ouvertement au texte.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">1 310 € (+3,0 %)</span><p class="note">Zone R1-MM50 (1 306-1 310 €), puis R2 à 1 334 € ; veto présidentiel ou compromis transatlantique sur la maintenance.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">1 240 € (−2,5 %)</span><p class="note">S1 à 1 240 €, puis S2 à 1 211 € ; entrée en vigueur de la loi le 1er janvier et mesures chinoises sur les terres rares.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">2 039 € (+60,3 %)</span><p class="note">Objectif médian Boursorama/FactSet (14/12) ; fourchette n.d. ; 46 analystes : 34 à l’achat, 6 au renforcement, 5 à conserver, 1 à la vente.</p></div>
+</div>
+<p class="src">Sources : <a href="https://www.boursorama.com/bourse/actualites/l-europe-enchaine-une-sixieme-seance-dans-le-vert-avant-noel-b856fdaf0fbbdffc87cfccaa5e3d404b">Boursorama (Reuters)</a> · <a href="https://www.techtimes.com/articles/332976/20261224/china-weighs-rare-earth-curbs-reaching-foreign-made-chip-tools-over-us-bill.htm">TechTimes</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-ethusd">
+<div class="fiche-head">
+<h3>Ether (ETH-USD)</h3>
+<span class="fiche-price">1 546 $ · <span class="up">+1,42 % sur 24 h</span> <span class="ytd-box down" title="Performance depuis le 1er janvier">YTD −47,9 %</span> · <span class="down">−1,13 % sur 5 jours</span></span>
+</div>
+<div class="tags"><span class="chip">Crypto</span><span class="chip hot">Spéculatif</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Rien à moins de 2 % : S1 à 1 509 $ (−2,4 %), R1 à 1 749 $ (+13,1 %).</strong> L’ether a touché ≈ 1 574 $ dans la matinée (+3,5 %, The Crypto Desk) avant de revenir vers 1 546 $ vers 22 h 30. Les ETF ether ont perdu 13,7 M$ mercredi, après trois séances d’entrées. ≈ 865 000 ETH d’options expirent vendredi chez Deribit, avec une « douleur maximale » vers 1 770 $.</p>
+</div>
+<dl class="metrics"><div><dt>ETF ether (23/12)</dt><dd>≈ −13,7 M$</dd></div><div><dt>Options à l’échéance du 25/12</dt><dd>≈ 865 000 ETH (≈ 1,3 Md$)</dd></div><div><dt>Écart MM200</dt><dd>−24,1 %</dd></div><div><dt>Tendance</dt><dd>Baissière : sous MM50 et MM200</dd></div><div><dt>Position 1 an</dt><dd>14 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 14 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 19.9%">MM50</span>
+<span class="range-ma" style="left: 19.9%"></span>
+<span class="range-ma-label" style="left: 36.7%">MM200</span>
+<span class="range-ma" style="left: 36.7%"></span>
+<span class="range-tick sup" style="left: 2.6%"></span><span class="range-tag sup" style="left: 2.6%">S2</span>
+<span class="range-tick sup" style="left: 12.2%"></span><span class="range-tag sup row2" style="left: 12.2%">S1</span>
+<span class="range-tick res" style="left: 23.4%"></span><span class="range-tag res" style="left: 23.4%">R1</span>
+<span class="range-tick res" style="left: 27.3%"></span><span class="range-tag res row2" style="left: 27.3%">R2</span>
+<span class="range-mark" style="left: 13.9%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 1 246</span><span>Plus haut 1 an 3 398</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM200</span><span>2 036</span><span>+31,7 %</span></li>
+<li class="res"><span>R2</span><span>1 833</span><span>+18,6 %</span></li>
+<li class="res"><span>R1</span><span>1 749</span><span>+13,1 %</span></li>
+<li class="ma"><span>MM50</span><span>1 675</span><span>+8,3 %</span></li>
+<li class="now"><span>Cours</span><span>1 546</span><span></span></li>
+<li class="sup"><span>S1</span><span>1 509</span><span>−2,4 %</span></li>
+<li class="sup"><span>S2</span><span>1 303</span><span>−15,7 %</span></li>
+</ol>
+</div>
+<p>Pas de fondamentaux classiques : flux des ETF, activité du réseau, régulation et sécurité priment. L’ether reste près du bas de sa fourchette annuelle et loin de ses moyennes mobiles. La finalisation par le Trésor américain de la règle du GENIUS Act sur les stablecoins, dont l’essentiel circule sur Ethereum, est un soutien d’usage de long terme, sans effet visible sur le cours. L’échéance de vendredi peut provoquer des à-coups dans un marché très peu liquide.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">1 749 $ (+13,1 %)</span><p class="note">MM50 à 1 675 $, puis R1 à 1 749 $ ; retour d’entrées nettes dans les ETF.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">1 509 $ (−2,4 %)</span><p class="note">Clôture sous S1 à 1 509 $, puis S2 à 1 303 $ ; reprise des ventes après l’échéance de Noël.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas de consensus fiable pour une crypto.</p></div>
+</div>
+<p class="src">Sources : <a href="https://thecryptodesk.substack.com/p/the-crypto-desk-thursday-24-december">The Crypto Desk</a> · <a href="https://en.bitcoinhaber.net/deribit-faces-10-6-billion-bitcoin-ether-options-expiry">Bitcoinhaber</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+<article class="fiche" id="f-btcusd">
+<div class="fiche-head">
+<h3>Bitcoin (BTC-USD)</h3>
+<span class="fiche-price">48 445 $ · <span class="up">+3,08 % sur 24 h</span> <span class="ytd-box down" title="Performance depuis le 1er janvier">YTD −44,6 %</span> · <span class="up">+2,97 % sur 5 jours</span></span>
+</div>
+<div class="tags"><span class="chip">Crypto</span><span class="chip hot">Spéculatif</span></div>
+<div class="today">
+<span class="label">Aujourd’hui</span>
+<p><strong>Rien à moins de 2 % : R1 à 55 150 $ (+13,8 %), S1 à 42 478 $ (−12,3 %).</strong> Pointe à 49 756 $ vers 16 h (heure de Paris), à un souffle de 50 000 $, avant un repli vers 48 400 $. Les ETF au comptant américains ont collecté 19,8 M$ mercredi (IBIT +58,7 M$), mettant fin à deux séances de sorties. Les contrats de décembre du CME ont cessé de coter ; ≈ 9,5 Md$ d’options expirent vendredi à 9 h chez Deribit, « douleur maximale » vers 60 000 $.</p>
+</div>
+<dl class="metrics"><div><dt>ETF US (23/12)</dt><dd>≈ +19,8 M$</dd></div><div><dt>ETF US 2026</dt><dd>≈ −7,8 Md$</dd></div><div><dt>Strategy</dt><dd>855 000 BTC (coût moyen 75 340 $)</dd></div><div><dt>Tendance</dt><dd>Baissière : sous MM50 et MM200</dd></div><div><dt>Position 1 an</dt><dd>13 %</dd></div></dl>
+<div class="range">
+<span class="label">Fourchette 1 an et niveaux</span>
+<div class="range-bar" role="img" aria-label="Cours à 13 % de sa fourchette sur un an">
+<div class="range-track"></div>
+<span class="range-ma-label" style="left: 28.5%">MM50</span>
+<span class="range-ma" style="left: 28.5%"></span>
+<span class="range-ma-label" style="left: 48.5%">MM200</span>
+<span class="range-ma" style="left: 48.5%"></span>
+<span class="range-tick sup" style="left: 0.0%"></span><span class="range-tag sup" style="left: 0.0%">S2</span>
+<span class="range-tick sup" style="left: 2.8%"></span><span class="range-tag sup row2" style="left: 2.8%">S1</span>
+<span class="range-tick res" style="left: 25.1%"></span><span class="range-tag res" style="left: 25.1%">R1</span>
+<span class="range-tick res" style="left: 29.9%"></span><span class="range-tag res row2" style="left: 29.9%">R2</span>
+<span class="range-mark" style="left: 13.3%"></span>
+</div>
+<div class="range-ends"><span>Plus bas 1 an 40 864</span><span>Plus haut 1 an 97 861</span></div>
+<ol class="ladder">
+<li class="ma"><span>MM200</span><span>68 508</span><span>+41,4 %</span></li>
+<li class="res"><span>R2</span><span>57 912</span><span>+19,5 %</span></li>
+<li class="ma"><span>MM50</span><span>57 111</span><span>+17,9 %</span></li>
+<li class="res"><span>R1</span><span>55 150</span><span>+13,8 %</span></li>
+<li class="now"><span>Cours</span><span>48 445</span><span></span></li>
+<li class="sup"><span>S1</span><span>42 478</span><span>−12,3 %</span></li>
+<li class="sup"><span>S2</span><span>40 864</span><span>−15,6 %</span></li>
+</ol>
+</div>
+<p>Pas de fondamentaux classiques : flux des ETF, adoption, régulation et sécurité du protocole. Le bitcoin file vers une deuxième année de baisse d’affilée (≈ −45 % depuis janvier) et les ETF au comptant vers leur première année de sorties nettes. Le rebond de jeudi coïncide avec la fin des contrats du CME et l’approche de l’échéance de Deribit plutôt qu’avec une demande au comptant durable : un jour d’entrées de 19,8 M$ reste modeste. L’indice de sentiment est à 13, « peur extrême ». Le projet chinois sur les machines de minage, en consultation jusqu’au 21 janvier, ne concerne qu’indirectement le marché.</p>
+<div class="scenarios">
+<div class="scenario"><span class="label up">Scénario haussier</span><span class="target up">55 150 $ (+13,8 %)</span><p class="note">Franchissement de 50 000 $, puis R1 à 55 150 $ et la zone MM50-R2 (57 111-57 912 $) ; entrées durables dans les ETF.</p></div>
+<div class="scenario"><span class="label down">Scénario baissier</span><span class="target down">42 478 $ (−12,3 %)</span><p class="note">S1 à 42 478 $, puis le plus bas annuel (40 864 $) ; échec sous 50 000 $ et reprise des sorties d’ETF après l’échéance.</p></div>
+<div class="scenario"><span class="label">Consensus analystes</span><span class="target">sans objet</span><p class="note">Pas de consensus fiable pour une crypto.</p></div>
+</div>
+<p class="src">Sources : <a href="https://en.coin-turk.com/bitcoin-nears-50000-as-9-5-billion-options-expiry-etf-outflows-loom/">CoinTurk</a> · <a href="https://thecryptodesk.substack.com/p/the-crypto-desk-thursday-24-december">The Crypto Desk</a> · <a href="https://marketintellabs.com/research/bitcoin-christmas-options-max-pain">MarketIntelLabs</a> · niveaux calculés sur cours Yahoo Finance</p>
+</article>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="sec-head">
+    <span class="label">Agenda</span>
+    <h2>Ce qui arrive</h2>
+  </div>
+  <span class="label">Cette semaine</span>
+  <div class="agenda">
+    <div class="ag-row"><div class="ag-date">Ven. 25 déc.</div><div><strong>Demain : Noël, marchés européens et américains fermés.</strong> Les cryptos cotent : expiration des options trimestrielles de Deribit à 9 h (heure de Paris), ≈ 9,5 Md$ sur le bitcoin et ≈ 1,3 Md$ sur l’ether. Trêve de Noël en Ukraine jusqu’au 26.</div></div>
+    <div class="ag-row"><div class="ag-date">Lun. 28 déc.</div><div><strong>Reprise à Paris et Wall Street</strong> (Londres fermée). Première séance européenne après la hausse américaine de jeudi ; suivi de la décision de Donald Trump sur la loi anti-puces.</div></div>
+    <div class="ag-row"><div class="ag-date">Mar. 29 déc.</div><div>États-Unis : prix immobiliers (FHFA), confiance des consommateurs du Conference Board, indice des services de la Fed de Dallas.</div></div>
+    <div class="ag-row"><div class="ag-date">Mer. 30 déc.</div><div><strong>Minutes de la Fed</strong> (≈ 20 h, heure de Paris) : degré de consensus sur la hausse de janvier. Assemblée de Christian Dior sur la fusion avec Agache (LVMH). Inflation espagnole de décembre ; dernière séance de l’année à Francfort.</div></div>
+    <div class="ag-row"><div class="ag-date">Jeu. 31 déc.</div><div>Paris ferme à 14 h ; Francfort, Zurich, Milan et Tokyo fermées. <strong>Détachement de l’acompte de 0,90 € de TotalEnergies.</strong> PMI officiels chinois de décembre ; inscriptions au chômage américaines. Début de la deuxième trêve en Ukraine (jusqu’au 2 janvier).</div></div>
+  </div>
+  <span class="label">Rendez-vous clés à venir</span>
+  <div class="agenda">
+    <div class="ag-row"><div class="ag-date">1er janv. <span class="countdown">J-8</span></div><div>Date limite pour Donald Trump sur l’Export Controls Modernization Act (sans décision, il devient loi) et entrée en vigueur de l’interdiction iranienne d’Ormuz pour les navires faisant escale en Israël : enjeu pour ASML, le Nasdaq 100, le pétrole et TotalEnergies.</div></div>
+    <div class="ag-row"><div class="ag-date">10 janv. <span class="countdown">J-17</span></div><div>Fin de la suspension chinoise des contrôles élargis sur les terres rares, que la trêve prolongée ne couvre pas explicitement : enjeu pour les semi-conducteurs, l’automobile et ASML.</div></div>
+    <div class="ag-row"><div class="ag-date">27 janv. <span class="countdown">J-34</span></div><div>Décision de la Fed, une hausse d’un quart de point étant jugée probable à ≈ 85 % : enjeu pour les indices américains, CL2 et les cryptos. Ventes annuelles de LVMH le lendemain.</div></div>
+  </div>
+  <p class="src">Sources de l’agenda : <a href="https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027">Newsquawk</a> · <a href="https://www.litefinance.org/blog/analysts-opinions/weekly-economic-calendar-for-28122026-03012027/">LiteFinance</a> · <a href="https://www.techtimes.com/articles/332976/20261224/china-weighs-rare-earth-curbs-reaching-foreign-made-chip-tools-over-us-bill.htm">TechTimes</a> · <a href="https://abcnews.com/International/ukraine-russia-allege-christmas-ceasefire-violations-truce-begins/story?id=139166162">ABC News</a> · <a href="https://www.abcbourse.com/marches/totalenergies-releve-son-deuxieme-acompte-sur-dividende-2026-a-0-90-euro-par-act_700167">ABC Bourse</a></p>
+</section>
+
+<footer>
+  <p><strong>Méthode.</strong> Synthèse rédigée à partir de sources liées dans chaque dossier. Cours et niveaux techniques : Yahoo Finance (CL2 : variation sur cinq séances recalculée, l’historique Yahoo omettant la séance du 18 décembre). Fondamentaux : consensus FactSet compilé par Boursorama, relevés le 20 décembre ; PER rapportés au cours de clôture du 24 décembre. Les chiffres marqués « ≈ » ou « n.d. » ne sont pas confirmés ; les revendications militaires des parties au conflit ne sont pas vérifiées de façon indépendante.</p>
+  <p>Contenu informatif : faits, niveaux et impacts probables, sans recommandation d’achat ou de vente. <a href="../index.html">Toutes les éditions</a></p>
+</footer>
+
+</div>
